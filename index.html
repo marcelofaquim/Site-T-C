@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>T&C BPO & Gestão Financeira</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0a0a0c;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF5C0 0%, #D4AF37 50%, #AA7C11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(18, 18, 22, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .glass-card:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.2);
+    }
+    .gold-bg-btn {
+      background: linear-gradient(135deg, #E6C265 0%, #D4AF37 50%, #B8860B 100%);
+    }
+    .gold-bg-btn:hover {
+      filter: brightness(1.1);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-amber-500 selection:text-black">
+
+  <!-- Canvas de Partículas Douradas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="relative z-10">
+    
+    <!-- 1. HEADER / NAVEGAÇÃO -->
+    <header class="border-b border-amber-500/10 bg-[#0a0a0c]/80 backdrop-blur-md sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+        
+        <!-- Logo Selo Circular -->
+        <div class="flex items-center gap-4">
+          <div class="relative w-14 h-14 rounded-full border border-amber-500/40 p-1 flex items-center justify-center bg-gradient-to-br from-amber-500/10 to-transparent shadow-[0_0_15px_rgba(212,175,55,0.2)]">
+            <svg class="w-full h-full text-amber-400 absolute inset-0 animate-[spin_20s_linear_infinite] opacity-40" viewBox="0 0 100 100">
+              <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+              <text font-size="8.5" font-weight="600" fill="currentColor" letter-spacing="1.5">
+                <textPath href="#circlePath">T&C • BPO • GESTÃO FINANCEIRA • INOVE • TERCEIRIZE •</textPath>
+              </text>
+            </svg>
+            <span class="font-serif font-bold text-xl gold-gradient-text tracking-wider">T&C</span>
+          </div>
+          <div>
+            <span class="block font-bold tracking-wider text-lg text-white">T&C BPO</span>
+            <span class="block text-xs tracking-widest text-amber-400/80 uppercase">& Gestão Financeira</span>
+          </div>
+        </div>
+
+        <!-- Links de Navegação -->
+        <nav class="hidden md:flex items-center gap-8 text-sm text-gray-300">
+          <a href="#servicos" class="hover:text-amber-400 transition">Nossos serviços</a>
+          <a href="#quem-somos" class="hover:text-amber-400 transition">Quem somos</a>
+          <a href="#contato" class="hover:text-amber-400 transition">Contato</a>
+        </nav>
+
+        <!-- CTA Header -->
+        <a href="#contato" class="hidden md:flex items-center gap-2 px-6 py-2.5 rounded-md gold-bg-btn text-black font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/10">
+          <i class="fa-solid fa-calculator text-sm"></i>
+          <span>FALE CONOSCO</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="pt-16 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-300 text-xs font-semibold uppercase tracking-widest mb-8">
+        <i class="fa-solid fa-crown text-amber-400 text-xs"></i>
+        MATERIAL COMERCIAL EXCLUSIVO — GFE & BPO
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-tight">
+        T&C BPO & GESTÃO FINANCEIRA<br/>
+        <span class="gold-gradient-text font-serif italic">Processos que Geram Resultados</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-gray-400 max-w-3xl mx-auto font-light leading-relaxed">
+        Faturamento não é lucro. Liberamos sua empresa da sobrecarga operacional diária e trazemos a visão de um Diretor Financeiro (CFO as a Service) experiente para guiar suas decisões estratégicas com números exatos e total previsibilidade de caixa.
+      </p>
+
+      <!-- Destaques / Métricas Rápidas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mt-14 text-left">
+        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] flex items-center gap-4">
+          <i class="fa-solid fa-clock-rotate-left text-amber-400 text-2xl"></i>
+          <div>
+            <span class="block text-base font-bold text-white">+30h Poupadas/mês</span>
+            <span class="text-xs text-gray-400">Tempo livre para focar em vendas</span>
+          </div>
+        </div>
+        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] flex items-center gap-4">
+          <i class="fa-solid fa-chart-pie text-amber-400 text-2xl"></i>
+          <div>
+            <span class="block text-base font-bold text-white">Até 65% de Economia</span>
+            <span class="text-xs text-gray-400">Em comparação ao Depto. CLT</span>
+          </div>
+        </div>
+        <div class="p-5 rounded-xl border border-white/5 bg-white/[0.02] flex items-center gap-4">
+          <i class="fa-solid fa-user-shield text-amber-400 text-2xl"></i>
+          <div>
+            <span class="block text-base font-bold text-white">Blindagem Bancária</span>
+            <span class="text-xs text-gray-400">100% posse de senhas e tokens</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROVA SOCIAL / MARCAS -->
+    <section class="py-10 border-y border-white/5 bg-black/40">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <span class="text-xs uppercase tracking-widest text-amber-400/70 font-semibold">EMPRESAS QUE CONFIAM NA GESTÃO T&C</span>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-8 md:gap-16 opacity-70 grayscale hover:grayscale-0 transition-all">
+          <div class="flex items-center gap-2 text-gray-300 font-bold text-sm tracking-wider"><i class="fa-solid fa-building text-amber-400"></i> GRUPO ALFA</div>
+          <div class="flex items-center gap-2 text-gray-300 font-bold text-sm tracking-wider"><i class="fa-solid fa-chart-line text-amber-400"></i> VÉRTICE CORP</div>
+          <div class="flex items-center gap-2 text-gray-300 font-bold text-sm tracking-wider"><i class="fa-solid fa-vault text-amber-400"></i> PRIME ASSETS</div>
+          <div class="flex items-center gap-2 text-gray-300 font-bold text-sm tracking-wider"><i class="fa-solid fa-industry text-amber-400"></i> NEXUS IND</div>
+          <div class="flex items-center gap-2 text-gray-300 font-bold text-sm tracking-wider"><i class="fa-solid fa-briefcase text-amber-400"></i> SOLUÇÕES B2B</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PORTFÓLIO DE SERVIÇOS ESTRUTURADOS -->
+    <section id="servicos" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">SOLUÇÕES FINANCEIRAS DE ALTO PADRÃO</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Portfólio de Serviços Estruturados</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- CARD 1: BPO Financeiro Operacional -->
+        <div class="glass-card rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 relative">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl mb-6">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">BPO Financeiro Operacional</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-6">
+              Terceirização e eficiência operacional de rotina para eliminar erros e juros invisíveis.
+            </p>
+
+            <ul class="space-y-4 text-xs text-gray-300 border-t border-white/5 pt-6">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">Contas a Pagar:</strong> Lançamento e agendamento bancário.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">Contas a Receber:</strong> Emissão de boletos e cobrança ativa.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">Notas Fiscais:</strong> Emissão ágil de NFS-e/NF-e e parametrização.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">Conciliação Diária (D+0):</strong> Batimento centavo por centavo.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-white/5 text-xs text-amber-400 font-semibold">
+            Economia trabalhista de até 65% vs CLT
+          </div>
+        </div>
+
+        <!-- CARD 2: GFE (CFO as a Service) -->
+        <div class="glass-card rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 relative border-amber-500/50 shadow-[0_0_30px_rgba(212,175,55,0.15)]">
+          <div class="absolute -top-3 right-6 bg-amber-400 text-black text-[10px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider shadow-md">
+            RECOMENDADO
+          </div>
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl mb-6">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">GFE (CFO as a Service)</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-6">
+              Inteligência de negócios com DRE Gerencial e visão clara sobre a geração real de riqueza.
+            </p>
+
+            <ul class="space-y-4 text-xs text-gray-300 border-t border-white/5 pt-6">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">DRE Gerencial:</strong> Apuração da Margem de Contribuição real.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">3 Grupos de Caixa:</strong> Operacional, Investimento e Financiamento.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">Dashboards Dinâmicos:</strong> EBITDA, Ponto de Equilíbrio e PMR/PMP.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-star text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-amber-300">Consultoria Executiva:</strong> Reunião mensal de 2h com diretores.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-white/5 text-xs text-amber-400 font-semibold">
+            Decisões guiadas por dados exatos
+          </div>
+        </div>
+
+        <!-- CARD 3: Blindagem Bancária T&C -->
+        <div class="glass-card rounded-2xl p-8 flex flex-col justify-between transition-all duration-300 relative">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xl mb-6">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">Blindagem Bancária T&C</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-6">
+              Rigor de processos e segurança total sem abrir mão da posse das suas senhas patrimoniais.
+            </p>
+
+            <ul class="space-y-4 text-xs text-gray-300 border-t border-white/5 pt-6">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">100% de Segurança:</strong> Proteção patrimonial resguardada.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">Acesso Secundário:</strong> Usuário exclusivo de operador / agendamento.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">Aprovação em 1 Clique:</strong> Efetivação de pagamentos 100% pelo cliente.</div>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-circle-check text-amber-400 text-xs mt-0.5"></i>
+                <div><strong class="text-white">Zero Posse de Tokens:</strong> A T&C jamais realiza transferências diretas.</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-white/5 text-xs text-amber-400 font-semibold">
+            100% de segurança patrimonial resguardada
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. QUEM SOMOS / SÓCIAS FUNDADORAS -->
+    <section id="quem-somos" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      <div class="text-center mb-16">
+        <span class="text-xs uppercase tracking-widest text-amber-400 font-semibold">LIDERANÇA & EXPERIÊNCIA</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Quem Somos</h2>
+        <p class="text-gray-400 text-sm mt-3 max-w-2xl mx-auto">Combinamos experiência sênior e automação avançada para transformar seu caixa.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+        
+        <!-- Cibele Costa -->
+        <div class="glass-card rounded-2xl p-8 flex flex-col sm:flex-row items-center gap-6">
+          <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-amber-500/40 flex-shrink-0 bg-amber-500/10">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300" alt="Cibele Costa" class="w-full h-full object-cover"/>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">SÓCIA FUNDADORA</span>
+            <h3 class="text-2xl font-serif font-bold text-white mb-2">Cibele Costa</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+              Especialista em Gestão Financeira Estratégica (GFE), lidera a construção de DREs Gerenciais, análise de viabilidade e consultoria executiva para direcionamento de lucros sustentáveis.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-[10px] text-amber-300">CFO as a Service</span>
+              <span class="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-[10px] text-amber-300">DRE Gerencial</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thamiris Macedo -->
+        <div class="glass-card rounded-2xl p-8 flex flex-col sm:flex-row items-center gap-6">
+          <div class="w-32 h-32 rounded-full overflow-hidden border-2 border-amber-500/40 flex-shrink-0 bg-amber-500/10">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=300" alt="Thamiris Macedo" class="w-full h-full object-cover"/>
+          </div>
+          <div>
+            <span class="text-xs uppercase tracking-wider text-amber-400 font-semibold">DIRETORA EXECUTIVA</span>
+            <h3 class="text-2xl font-serif font-bold text-white mb-2">Thamiris Macedo</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+              Especialista em rotinas operacionais de BPO Financeiro, implantação de conciliações em D+0 e otimização de custos com departamento financeiro interno.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-[10px] text-amber-300">BPO Operacional</span>
+              <span class="px-2.5 py-1 rounded bg-amber-500/10 border border-amber-500/30 text-[10px] text-amber-300">Blindagem Bancária</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6. DEPOIMENTOS DE EMPRESÁRIOS -->
+    <section class="pt-20 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold font-serif text-white">O que dizem os empresários</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="glass-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-4">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 text-xs leading-relaxed italic mb-6">
+              "Antes da T&C, eu passava meus finais de tarde digitando boletos no banco. Hoje aprovo tudo em 5 minutos no celular com segurança total e tenho clareza exata da nossa margem."
+            </p>
+          </div>
+          <div>
+            <strong class="block text-white text-sm">João da Silva</strong>
+            <span class="text-[11px] text-gray-400">CEO — Soluções Tecnológicas</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-4">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 text-xs leading-relaxed italic mb-6">
+              "A reunião mensal de GFE com a Cibele e a Thamiris mudou nossa visão. Descobrimos custos invisíveis que estavam corroendo 15% do nosso lucro líquido. Recomendamos fortemente!"
+            </p>
+          </div>
+          <div>
+            <strong class="block text-white text-sm">Maria Oliveira</strong>
+            <span class="text-[11px] text-gray-400">Diretora — Indústria & Comércio</span>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <div class="text-amber-400 text-sm mb-4">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-gray-300 text-xs leading-relaxed italic mb-6">
+              "Reduzimos em mais de 60% os custos que tínhamos com equipe interna de financeiro e o atendimento é diário, sem faltas ou preocupação com férias. Excelente trabalho!"
+            </p>
+          </div>
+          <div>
+            <strong class="block text-white text-sm">Pedro Santos</strong>
+            <span class="text-[11px] text-gray-400">Proprietário — Grupo Negócios</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 7. FORMULÁRIO DE CONTACTO / DIAGNÓSTICO -->
+    <section id="contato" class="pt-8 pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+
+      <!-- BOTÃO "FAÇA SUA AVALIAÇÃO" -->
+      <div class="mb-12 text-center">
+        <button
+          type="button"
+          id="btn-abrir-avaliacao"
+          onclick="abrirAvaliacaoModal()"
+          class="w-full sm:w-auto sm:min-w-[340px] inline-flex items-center justify-center gap-3 px-12 py-5 rounded-xl border-2 border-amber-400/80 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 hover:scale-[1.02] font-extrabold text-sm uppercase tracking-wider shadow-[0_0_25px_rgba(212,175,55,0.2)] transition-all cursor-pointer"
+        >
+          <i class="fa-solid fa-clipboard-check text-base"></i>
+          <span>FAÇA SUA AVALIAÇÃO</span>
+        </button>
+      </div>
+
+      <div class="glass-card rounded-3xl p-8 sm:p-12 text-center border-amber-500/30">
+        <h2 class="text-3xl sm:text-4xl font-bold font-serif text-white mb-3">Pronto para profissionalizar suas finanças?</h2>
+        <p class="text-gray-400 text-xs sm:text-sm max-w-lg mx-auto mb-8">
+          Entre em contato direto com nossos coordenadores e receba uma proposta personalizada para a sua empresa.
+        </p>
+
+        <form id="diagnostico-form" class="space-y-4 text-left max-w-xl mx-auto">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Seu Nome / Cargo</label>
+            <input type="text" id="nome" name="nome" required placeholder="Ex: Roberto - Diretor" class="w-full px-4 py-3 rounded-lg bg-black/60 border border-white/10 text-white text-xs focus:border-amber-400 focus:outline-none"/>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">WhatsApp de Contato</label>
+            <input type="text" id="whatsapp" name="whatsapp" required placeholder="(11) 99999-9999" class="w-full px-4 py-3 rounded-lg bg-black/60 border border-white/10 text-white text-xs focus:border-amber-400 focus:outline-none"/>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Serviço de Interesse</label>
+            <select id="servico" name="servico" class="w-full px-4 py-3 rounded-lg bg-black/60 border border-white/10 text-gray-300 text-xs focus:border-amber-400 focus:outline-none">
+              <option value="BPO Financeiro Operacional">BPO Financeiro Operacional</option>
+              <option value="GFE (Gestor financeiro Empresarial)">GFE (Gestor financeiro Empresarial)</option>
+              <option value="Blindagem Bancária T&C">Blindagem Bancária T&C</option>
+              <option value="Pacote Completo (BPO + GFE)">Pacote Completo (BPO + GFE)</option>
+            </select>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="descricao" class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Descrição (até 400 caracteres)</label>
+              <span id="contador-descricao" class="text-[10px] text-gray-400">0 / 400</span>
+            </div>
+            <textarea
+              id="descricao"
+              name="descricao"
+              rows="3"
+              maxlength="400"
+              placeholder="Conte brevemente sobre o cenário financeiro ou necessidade da sua empresa..."
+              class="w-full px-4 py-3 rounded-lg bg-black/60 border border-white/10 text-white text-xs focus:border-amber-400 focus:outline-none resize-none"
+            ></textarea>
+          </div>
+          <button type="submit" id="btn-submit" class="w-full py-4 mt-2 rounded-lg gold-bg-btn text-black font-extrabold text-xs uppercase tracking-wider shadow-lg transition cursor-pointer">
+            SOLICITAR DIAGNÓSTICO FINANCEIRO
+          </button>
+          <p id="form-status" class="text-center text-xs mt-3 hidden"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER INSTITUCIONAL -->
+    <footer class="border-t border-white/5 py-8 px-4 text-center text-xs text-gray-500">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="font-serif font-bold text-amber-400">T&C BPO & Gestão Financeira</span>
+          <span class="text-[10px] text-gray-600">CNPJ: 52.156.531/0001-71</span>
+        </div>
+        <div>
+          &copy; 2026 T&C GESTÃO FINANCEIRA. TODOS OS DIREITOS RESERVADOS.
+        </div>
+      </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="https://wa.me/" target="_blank" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center text-2xl shadow-xl hover:scale-110 transition-transform">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- MODAL COM A TELA DE AVALIAÇÃO COMPLETA (3 ABAS) -->
+  <div id="modal-avaliacao" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-sm p-2 sm:p-5">
+    <div class="relative w-full h-full max-w-6xl mx-auto rounded-2xl overflow-hidden border border-amber-500/40 bg-[#f8f6f1] shadow-2xl flex flex-col">
+      <div class="bg-[#0a1f3c] text-white px-4 py-2.5 flex items-center justify-between border-b border-[#b8922e] shrink-0">
+        <span class="text-xs sm:text-sm font-semibold tracking-wide text-amber-300">
+          T&C BPO & Gestão Financeira — Avaliação Completa
+        </span>
+        <button
+          type="button"
+          onclick="fecharAvaliacaoModal()"
+          class="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition cursor-pointer"
+        >
+          ✕ Fechar avaliação
+        </button>
+      </div>
+      <iframe
+        id="frame-avaliacao"
+        src="avaliacao.html"
+        class="w-full flex-1 border-0 bg-[#f8f6f1]"
+        title="Avaliação BPO Financeiro"
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- SCRIPT DE PARTÍCULAS + ENVIO DO FORMULÁRIO + AVALIAÇÃO -->
+  <script>
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 1.8 + 0.3;
+        this.vx = (Math.random() - 0.5) * 0.25;
+        this.vy = -Math.random() * 0.3 - 0.1;
+        this.alpha = Math.random() * 0.4 + 0.1;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.y < 0 || this.x < 0 || this.x > width) {
+          this.reset();
+          this.y = height + 10;
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${this.alpha})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 65; i++) {
+      particles.push(new Particle());
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Contador de caracteres da descrição (máximo 400)
+    const descricaoInput = document.getElementById('descricao');
+    const contadorDescricao = document.getElementById('contador-descricao');
+
+    function atualizarContadorDescricao() {
+      const len = descricaoInput.value.length;
+      contadorDescricao.textContent = `${len} / 400`;
+      contadorDescricao.className = len >= 400
+        ? 'text-[10px] text-amber-400 font-semibold'
+        : 'text-[10px] text-gray-400';
+    }
+
+    descricaoInput.addEventListener('input', atualizarContadorDescricao);
+
+    const diagnosticoForm = document.getElementById('diagnostico-form');
+    diagnosticoForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const btn = document.getElementById('btn-submit');
+      let status = document.getElementById('form-status');
+      const textoOriginal = btn.textContent;
+
+      if (!status) {
+        status = document.createElement('p');
+        status.id = 'form-status';
+        btn.insertAdjacentElement('afterend', status);
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'ENVIANDO SOLICITAÇÃO...';
+      status.className = 'text-center text-xs mt-3 text-amber-300 font-semibold';
+      status.textContent = 'Processando envio...';
+
+      const dados = {
+        Nome_Cargo: document.getElementById('nome').value,
+        WhatsApp: document.getElementById('whatsapp').value,
+        Servico_Interesse: document.getElementById('servico').value,
+        Descricao: descricaoInput.value.trim().slice(0, 400) || 'Não informada',
+        _subject: 'Novo Lead - T&C BPO & Gestão Financeira',
+        _template: 'table',
+        _captcha: 'false'
+      };
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/contato@tcbpoegestao.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(dados)
+        });
+
+        const result = await response.json();
+        console.log('Resposta FormSubmit:', response.status, result);
+
+        if (response.ok && (result.success === true || result.success === 'true')) {
+          status.textContent = 'Solicitação enviada com sucesso! Em breve nossa equipe entrará em contato.';
+          status.className = 'text-center text-xs mt-3 text-emerald-400 font-semibold';
+          this.reset();
+          atualizarContadorDescricao();
+        } else {
+          throw new Error(result.message || `HTTP ${response.status}`);
+        }
+      } catch (error) {
+        console.error('Erro detalhado no envio:', error);
+        status.textContent = `Não foi possível enviar agora (${error.message}). Por favor, tente novamente ou chame no WhatsApp.`;
+        status.className = 'text-center text-xs mt-3 text-red-400 font-semibold';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = textoOriginal;
+      }
+    });
+
+    function abrirAvaliacaoModal() {
+      const modal = document.getElementById('modal-avaliacao');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharAvaliacaoModal() {
+      const modal = document.getElementById('modal-avaliacao');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') fecharAvaliacaoModal();
+    });
+
+    window.addEventListener('message', async (event) => {
+      if (!event.data || event.data.tipo !== 'AVALIACAO_BPO_ENVIADA') return;
+
+      const payload = event.data.dados;
+      try {
+        const resp = await fetch('https://formsubmit.co/ajax/contato@tcbpoegestao.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+        const resJson = await resp.json();
+        console.log('Avaliação enviada para contato@tcbpoegestao.com:', resp.status, resJson);
+      } catch (err) {
+        console.error('Erro ao enviar avaliação por e-mail:', err);
+      }
+    });
+  </script>
+</body>
+</html>
