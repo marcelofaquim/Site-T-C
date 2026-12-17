@@ -1,1905 +1,919 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BPO Financeiro — Diagnóstico · Proposta · Contrato</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#0a1f3c;--blue:#1a4a8c;--blue-m:#2258a5;--blue-l:#d4e3f7;--blue-ll:#eef4fd;
-  --gold:#b8922e;--gold-l:#f5e9cc;--gold-ll:#fdf7ed;
-  --cream:#f8f6f1;--white:#ffffff;
-  --gray-d:#2d3748;--gray-m:#6b7280;--gray-l:#f3f4f6;--gray-ll:#fafafa;
-  --green:#166534;--green-l:#dcfce7;--red:#991b1b;--red-l:#fee2e2;
-  --orange:#c2410c;--orange-l:#fff7ed;
-  --border:#dde3ec;--shadow:0 2px 8px rgba(10,31,60,.08),0 8px 32px rgba(10,31,60,.06);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;}
-body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--gray-d);font-size:16px;line-height:1.7;}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avaliação de Maturidade Financeira — T&amp;C BPO &amp; Gestão Financeira</title>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+    :root {
+      --navy: #0a1f3c;
+      --navy-2: #122c52;
+      --gold: #b8922e;
+      --gold-light: #f5e9cc;
+      --bg: #f8f6f1;
+      --surface: #ffffff;
+      --soft: #eef4fd;
+      --border: #dde3ec;
+      --text: #1a2230;
+      --muted: #4a5568;
+      --accent-blue: #2258a5;
+    }
 
-/* ── TOPO FIXO */
-.topbar{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  background:var(--navy);border-bottom:2px solid var(--gold);
-  display:flex;align-items:center;gap:0;height:56px;
-}
-.tab-btn{
-  height:100%;padding:0 24px;background:transparent;border:none;
-  color:rgba(255,255,255,.5);font-family:'Source Sans 3',sans-serif;
-  font-size:13px;font-weight:500;cursor:pointer;letter-spacing:.04em;
-  border-right:1px solid rgba(255,255,255,.08);transition:all .2s;
-  display:flex;align-items:center;gap:8px;white-space:nowrap;
-}
-.tab-btn.active{background:rgba(255,255,255,.08);color:white;}
-.tab-btn:hover{color:rgba(255,255,255,.85);}
-.tab-num{
-  width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.1);
-  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;
-  flex-shrink:0;transition:background .2s;
-}
-.tab-btn.active .tab-num{background:var(--gold);color:var(--navy);}
-.tab-btn.done .tab-num{background:var(--green);color:white;}
-.topbar-spacer{flex:1;}
-.btn-print-top{
-  height:100%;padding:0 20px;background:transparent;border:none;
-  color:rgba(255,255,255,.45);font-size:12px;cursor:pointer;
-  border-left:1px solid rgba(255,255,255,.08);white-space:nowrap;
-}
-.btn-print-top:hover{color:white;}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* ── VIEWS */
-.view{display:none;min-height:100vh;padding-top:56px;}
-.view.active{display:block;}
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 14px 40px;
+    }
 
-/* ── ETAPA 1: DIAGNÓSTICO */
-.diag-wrap{max-width:820px;margin:0 auto;padding:40px 20px 60px;}
-.diag-hero{
-  background:var(--navy);border-radius:12px;padding:40px 48px;
-  margin-bottom:32px;position:relative;overflow:hidden;
-}
-.diag-hero::after{
-  content:'';position:absolute;right:-60px;top:-60px;
-  width:220px;height:220px;border-radius:50%;
-  background:rgba(255,255,255,.03);
-}
-.diag-hero h1{
-  font-family:'Playfair Display',serif;font-size:clamp(24px,4vw,36px);
-  color:white;margin-bottom:8px;line-height:1.15;
-}
-.diag-hero h1 em{font-style:italic;color:#93b8e8;}
-.diag-hero p{font-size:14px;color:rgba(255,255,255,.55);max-width:480px;}
-.diag-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
-.diag-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-  color:rgba(255,255,255,.65);font-size:11px;padding:4px 12px;border-radius:20px;
-}
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
 
-/* Personalização do escritório */
-.office-setup{
-  background:var(--white);border:1px solid var(--border);border-radius:10px;
-  padding:24px 28px;margin-bottom:24px;box-shadow:var(--shadow);
-}
-.office-setup h3{
-  font-family:'Playfair Display',serif;font-size:16px;color:var(--navy);
-  margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);
-}
-.office-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-@media(max-width:560px){.office-row{grid-template-columns:1fr;}}
-.logo-upload-field{
-  display:flex;align-items:center;gap:12px;
-  padding:10px 14px;border:1.5px dashed var(--border);border-radius:8px;
-  cursor:pointer;transition:border-color .2s;
-}
-.logo-upload-field:hover{border-color:var(--blue-m);}
-.logo-preview{width:48px;height:32px;object-fit:contain;display:none;}
-.logo-placeholder-text{font-size:12px;color:var(--gray-m);}
-input[type="file"]{display:none;}
+    .brand-bar {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 22px;
+      border-radius: 10px 10px 0 0;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-/* Cards de seção */
-.form-card{
-  background:var(--white);border:1px solid var(--border);border-radius:10px;
-  margin-bottom:20px;overflow:hidden;box-shadow:var(--shadow);
-}
-.form-card-header{
-  background:var(--navy);padding:16px 28px;display:flex;
-  align-items:center;gap:12px;
-}
-.form-card-header h2{
-  font-family:'Playfair Display',serif;font-size:17px;color:white;font-weight:600;
-}
-.form-card-header p{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;}
-.card-num{
-  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);
-  display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:600;color:white;flex-shrink:0;
-}
-.form-card-body{padding:24px 28px;}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-@media(max-width:560px){.grid-2{grid-template-columns:1fr;}}
+    .brand-title {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
 
-/* Campos */
-.field{margin-bottom:18px;}
-.field:last-child{margin-bottom:0;}
-.field label{
-  display:block;font-size:12px;font-weight:600;color:var(--navy);
-  letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;
-}
-.field label .req{color:var(--blue-m);}
-.field .hint{font-size:11px;color:var(--gray-m);margin-bottom:6px;font-weight:400;text-transform:none;letter-spacing:0;}
-input[type="text"],input[type="email"],input[type="tel"],input[type="number"],
-select,textarea{
-  width:100%;padding:10px 14px;border:1.5px solid var(--border);border-radius:8px;
-  font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--gray-d);
-  background:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;
-  appearance:none;
-}
-input:focus,select:focus,textarea:focus{
-  border-color:var(--blue-m);box-shadow:0 0 0 3px rgba(34,88,165,.1);
-}
+    .brand-sub {
+      font-size: 12px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
-/* Pills */
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
-.pills.col{flex-direction:column;}
-.pill input{display:none;}
-.pill label{
-  display:flex;align-items:center;gap:8px;padding:8px 14px;
-  border:1.5px solid var(--border);border-radius:7px;font-size:13px;
-  color:var(--gray-d);cursor:pointer;transition:all .2s;background:var(--white);
-  user-select:none;
-}
-.pill label:hover{border-color:var(--blue-m);background:var(--blue-ll);}
-.pill input:checked+label{border-color:var(--blue-m);background:var(--blue-ll);color:var(--blue);font-weight:500;}
-.pill-dot{width:14px;height:14px;border:2px solid var(--border);border-radius:50%;flex-shrink:0;transition:all .2s;display:flex;align-items:center;justify-content:center;}
-.pill input:checked+label .pill-dot{background:var(--blue-m);border-color:var(--blue-m);}
-.pill input:checked+label .pill-dot::after{content:'';width:5px;height:5px;background:white;border-radius:50%;display:block;}
-.pill-sq{width:14px;height:14px;border:2px solid var(--border);border-radius:3px;flex-shrink:0;transition:all .2s;display:flex;align-items:center;justify-content:center;}
-.pill input:checked+label .pill-sq{background:var(--blue-m);border-color:var(--blue-m);}
-.pill input:checked+label .pill-sq::after{content:'✓';color:white;font-size:9px;font-weight:700;}
+    .progress-wrap {
+      background: var(--surface);
+      padding: 12px 22px;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
 
-/* Botão gerar */
-.btn-gerar{
-  width:100%;padding:16px;background:var(--navy);color:white;border:none;
-  border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:15px;
-  font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  gap:10px;transition:all .2s;letter-spacing:.02em;margin-top:24px;
-}
-.btn-gerar:hover{background:var(--blue);transform:translateY(-1px);box-shadow:0 6px 20px rgba(10,31,60,.2);}
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
 
-/* ── ETAPA 2: PROPOSTA */
-.prop-wrap{max-width:900px;margin:0 auto;}
+    .progress-fill {
+      height: 100%;
+      width: 14%;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
 
-/* Hero da proposta */
-.prop-hero{background:var(--navy);padding:0;position:relative;overflow:hidden;min-height:380px;display:flex;flex-direction:column;}
-.prop-hero::before{content:'';position:absolute;right:-80px;bottom:-80px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(255,255,255,.04);}
-.prop-hero::after{content:'';position:absolute;right:-40px;bottom:-40px;width:200px;height:200px;border-radius:50%;border:1px solid rgba(184,146,46,.1);}
-.hero-top{padding:32px 52px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;}
-.office-brand{display:flex;flex-direction:column;gap:5px;}
-.logo-area{width:110px;height:44px;border:1px dashed rgba(255,255,255,.2);border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-.logo-area img{max-width:100%;max-height:100%;object-fit:contain;}
-.logo-none{font-size:9px;color:rgba(255,255,255,.25);letter-spacing:.06em;text-transform:uppercase;text-align:center;}
-.office-name{font-size:13px;font-weight:600;color:rgba(255,255,255,.8);letter-spacing:.04em;}
-.office-sub{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:.06em;text-transform:uppercase;}
-.prop-meta{text-align:right;}
-.prop-num{font-size:10px;color:rgba(255,255,255,.3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px;}
-.prop-date{font-size:11px;color:rgba(255,255,255,.45);}
-.gold-line{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:24px 52px;opacity:.35;}
-.hero-body{padding:0 52px 44px;flex:1;}
-.hero-eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:500;}
-.hero-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,44px);font-weight:700;color:white;line-height:1.1;margin-bottom:6px;}
-.hero-title em{font-style:italic;color:#93b8e8;}
-.hero-client{font-family:'Playfair Display',serif;font-size:clamp(15px,2.5vw,22px);font-style:italic;color:rgba(255,255,255,.55);margin-bottom:28px;}
-.hero-hl{display:flex;gap:28px;flex-wrap:wrap;}
-.hl-item{display:flex;flex-direction:column;gap:3px;}
-.hl-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:white;line-height:1;}
-.hl-lbl{font-size:10px;color:rgba(255,255,255,.4);letter-spacing:.08em;text-transform:uppercase;}
+    .progress-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--navy);
+      white-space: nowrap;
+    }
 
-/* Seções da proposta */
-.psec{background:var(--white);border-bottom:1px solid var(--border);}
-.psec-inner{padding:48px 52px;}
-@media(max-width:600px){.psec-inner{padding:32px 24px;}.hero-top,.hero-body{padding-left:24px;padding-right:24px;}.gold-line{margin-left:24px;margin-right:24px;}}
-.sec-eye{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
-.sec-eye::before{content:'';width:20px;height:1px;background:var(--gold);flex-shrink:0;}
-.sec-ttl{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,28px);font-weight:700;color:var(--navy);line-height:1.2;margin-bottom:18px;}
-.sec-body{color:var(--gray-m);font-size:15px;line-height:1.8;}
-.sec-body p+p{margin-top:12px;}
-.sec-body strong{color:var(--navy);font-weight:600;}
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(10, 31, 60, 0.05);
+    }
 
-/* Diagnóstico cards */
-.diag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:24px;}
-.diag-card{background:var(--blue-ll);border:1px solid var(--blue-l);border-radius:7px;padding:14px 16px;}
-.diag-card .dk{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-m);font-weight:600;margin-bottom:4px;}
-.diag-card .dv{font-size:14px;color:var(--navy);font-weight:500;}
+    .card-header {
+      background: var(--navy-2);
+      color: #ffffff;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
-/* Planos */
-.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:var(--shadow);margin-top:28px;}
-@media(max-width:680px){.plans-grid{grid-template-columns:1fr;}}
-.plan{padding:32px 24px;border-right:1px solid var(--border);position:relative;transition:background .2s;}
-.plan:last-child{border-right:none;}
-.plan.feat{background:var(--navy);}
-.plan.feat .pn{color:var(--gold);}
-.plan.feat .pdesc,.plan.feat .pper,.plan.feat .pnote,.plan.feat .svc{color:rgba(255,255,255,.6);}
-.plan.feat .pp{color:white;}
-.plan.feat .svc{border-color:rgba(255,255,255,.1);}
-.plan.feat .svc::before{background:var(--gold);}
-.feat-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 12px;border-radius:0 0 5px 5px;}
-.pn{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--navy);margin-bottom:4px;}
-.pdesc{font-size:11px;color:var(--gray-m);margin-bottom:20px;line-height:1.5;}
-.pp{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--navy);line-height:1;}
-.pper{font-size:12px;color:var(--gray-m);margin-top:3px;margin-bottom:20px;}
-.pper span{display:inline-block;background:var(--gold-l);color:var(--gold);font-size:10px;font-weight:600;padding:2px 7px;border-radius:3px;margin-left:4px;}
-.svcs{list-style:none;margin-bottom:18px;}
-.svc{font-size:12px;color:var(--gray-d);padding:8px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:8px;line-height:1.4;}
-.svc::before{content:'';width:5px;height:5px;background:var(--blue-m);border-radius:50%;flex-shrink:0;margin-top:5px;}
-.svc.off{opacity:.3;text-decoration:line-through;}
-.svc.off::before{background:var(--gray-m);}
-.pnote{font-size:11px;color:var(--gray-m);border-top:1px solid var(--border);padding-top:12px;line-height:1.5;}
-.btn-plan{display:block;width:100%;padding:11px;border-radius:5px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;text-align:center;margin-top:16px;letter-spacing:.02em;}
-.btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--navy);}
-.btn-outline:hover{border-color:var(--navy);background:var(--blue-ll);}
-.btn-gold{background:var(--gold);color:var(--navy);}
-.btn-gold:hover{background:#c9a234;transform:translateY(-1px);}
-.btn-feat{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2);}
-.btn-feat:hover{background:rgba(255,255,255,.18);}
-.plan.sel{box-shadow:inset 0 0 0 2px var(--gold);}
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: bold;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-/* Tabela comparativa */
-.cmp-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:24px;}
-.cmp-table th{padding:12px 14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;}
-.cmp-table th:first-child{text-align:left;color:var(--navy);}
-.cmp-table th.th1{background:var(--blue-ll);color:var(--blue-m);text-align:center;}
-.cmp-table th.th2{background:var(--navy);color:white;text-align:center;}
-.cmp-table th.th3{background:var(--blue-ll);color:var(--navy);text-align:center;}
-.cmp-table td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:center;vertical-align:middle;}
-.cmp-table td:first-child{text-align:left;color:var(--navy);font-weight:500;}
-.cmp-table tr:last-child td{border-bottom:none;}
-.cmp-table tr:nth-child(even) td{background:var(--gray-l);}
-.cmp-table td.c2{background:rgba(10,31,60,.04);}
-.ck{color:var(--green);font-size:15px;font-weight:700;}
-.nx{color:var(--gray-m);font-size:17px;}
-.lv{font-size:11px;color:var(--gray-m);display:block;margin-top:1px;}
+    .card-header-sub {
+      font-size: 12px;
+      color: var(--gold-light);
+    }
 
-/* Termos */
-.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;}
-@media(max-width:580px){.terms-grid{grid-template-columns:1fr;}}
-.term-card{border:1px solid var(--border);border-radius:7px;padding:20px;}
-.term-card h4{font-family:'Playfair Display',serif;font-size:15px;color:var(--navy);margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);}
-.term-card ul{list-style:none;}
-.term-card li{font-size:12px;color:var(--gray-m);padding:5px 0;border-bottom:1px solid var(--gray-l);display:flex;gap:7px;line-height:1.5;}
-.term-card li:last-child{border-bottom:none;}
-.term-card li::before{content:'·';color:var(--gold);font-weight:700;flex-shrink:0;}
+    .card-body {
+      padding: 22px;
+    }
 
-/* Urgência */
-.urgency{background:var(--navy);border-left:4px solid var(--gold);padding:20px 52px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
-.urg-icon{font-size:26px;}
-.urg-text h3{font-family:'Playfair Display',serif;font-size:17px;color:white;margin-bottom:3px;}
-.urg-text p{font-size:12px;color:rgba(255,255,255,.5);}
-.urg-disc{margin-left:auto;text-align:center;background:var(--gold);color:var(--navy);border-radius:6px;padding:10px 20px;}
-.urg-pct{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;line-height:1;}
-.urg-lbl{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
-.timer{font-size:11px;color:rgba(255,255,255,.45);width:100%;margin-top:4px;}
-.timer strong{color:var(--gold);}
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
 
-/* Aceite */
-.accept{background:var(--cream);border-top:2px solid var(--border);}
-.accept-inner{padding:48px 52px;}
-.sel-plan-display{background:var(--navy);color:white;border-radius:8px;padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
-.sp-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px;}
-.sp-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
-.sp-price{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);}
-.sp-price small{font-family:'Source Sans 3',sans-serif;font-size:12px;color:rgba(255,255,255,.35);}
-.acc-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px;}
-@media(max-width:580px){.acc-form{grid-template-columns:1fr;}}
-.acc-form .full{grid-column:1/-1;}
-.acc-terms{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;font-size:13px;color:var(--gray-m);}
-.acc-terms input[type="checkbox"]{width:15px;height:15px;accent-color:var(--navy);flex-shrink:0;margin-top:2px;}
-.btn-accept{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:var(--navy);color:white;border:none;border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:15px;font-weight:600;cursor:pointer;letter-spacing:.02em;transition:all .2s;margin-bottom:14px;}
-.btn-accept:hover{background:var(--blue);transform:translateY(-1px);box-shadow:0 6px 24px rgba(10,31,60,.2);}
-.acc-copy{font-size:11px;color:var(--gray-m);text-align:center;line-height:1.6;}
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
 
-/* Sucesso overlay */
-.sov{display:none;position:fixed;inset:0;background:rgba(10,31,60,.8);z-index:500;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
-.sov.show{display:flex;}
-.scard{background:white;border-radius:12px;padding:48px 40px;max-width:440px;width:90%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,.3);}
-.scard h2{font-family:'Playfair Display',serif;font-size:26px;color:var(--navy);margin-bottom:10px;}
-.scard p{font-size:14px;color:var(--gray-m);line-height:1.7;margin-bottom:20px;}
-.sdetail{background:var(--blue-ll);border-radius:6px;padding:14px 18px;font-size:12px;color:var(--blue-m);margin-bottom:20px;line-height:1.6;text-align:left;}
-.btn-close{background:var(--navy);color:white;border:none;padding:12px 28px;border-radius:5px;font-size:14px;font-weight:600;cursor:pointer;}
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--text);
+    }
 
-/* Footer proposta */
-footer{background:var(--navy);padding:28px 52px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;}
-.ft-brand{font-family:'Playfair Display',serif;font-size:15px;color:rgba(255,255,255,.6);}
-.ft-meta{font-size:11px;color:rgba(255,255,255,.3);text-align:right;line-height:1.7;}
+    .field input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
 
-@media print{
-  .topbar,.urgency,.accept,.no-print{display:none!important;}
-  .view{padding-top:0;}
-  .plans-grid{page-break-inside:avoid;}
-}
+    .q-category {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
 
-/* ── CONTRATO */
-.ct-wrap{max-width:860px;margin:0 auto;padding:32px 20px 60px;}
-.ct-hero{background:var(--navy);border-radius:12px;padding:32px 40px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
-.ct-hero-txt h2{font-family:'Playfair Display',serif;font-size:24px;color:white;margin-bottom:4px;}
-.ct-hero-txt p{font-size:13px;color:rgba(255,255,255,.5);}
-.ct-hero-badge{background:var(--green);color:white;font-size:12px;font-weight:600;padding:6px 14px;border-radius:6px;display:none;}
-.ct-hero-badge.show{display:block;}
-.ct-alert{background:var(--gold-l);border-left:4px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:24px;}
-.ct-alert p{font-size:13px;color:#78350f;line-height:1.6;}
-.ct-alert strong{color:var(--gold);}
-.ct-card{background:white;border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);}
-.ct-card-hdr{background:var(--navy);padding:14px 24px;display:flex;align-items:center;gap:10px;}
-.ct-card-hdr h3{font-family:'Playfair Display',serif;font-size:16px;color:white;font-weight:600;}
-.ct-card-hdr p{font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;}
-.ct-card-num{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:white;flex-shrink:0;}
-.ct-card-body{padding:20px 24px;}
-.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-@media(max-width:540px){.ct-grid{grid-template-columns:1fr;}}
-.ct-field label{display:block;font-size:11px;font-weight:600;color:var(--navy);letter-spacing:.04em;text-transform:uppercase;margin-bottom:5px;}
-.ct-field .ct-val{font-size:14px;color:var(--gray-d);font-weight:500;padding:9px 13px;background:var(--gray-l);border-radius:7px;border:1.5px solid var(--border);}
-.ct-field .ct-val.preenchido{background:var(--green-l);border-color:#a7f3d0;color:var(--green);}
-.ct-field .ct-val.vazio{background:var(--red-l);border-color:#fca5a5;color:var(--red);}
-.ct-field input,.ct-field select,.ct-field textarea{width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:7px;font-family:'Source Sans 3',sans-serif;font-size:14px;color:var(--gray-d);background:white;outline:none;transition:border-color .2s;}
-.ct-field input:focus,.ct-field select:focus,.ct-field textarea:focus{border-color:var(--blue-m);}
-.ct-field.full{grid-column:1/-1;}
-.ct-sla-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;}
-.ct-sla-table th{background:var(--navy);color:white;padding:8px 12px;text-align:left;font-weight:500;font-size:12px;}
-.ct-sla-table td{padding:8px 12px;border-bottom:1px solid var(--border);}
-.ct-sla-table tr:last-child td{border-bottom:none;}
-.ct-sla-table tr:nth-child(even) td{background:var(--gray-l);}
-.ct-clausula{margin-bottom:16px;padding:16px 20px;background:var(--gray-ll);border-radius:8px;border-left:3px solid var(--blue-l);}
-.ct-clausula h4{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px;}
-.ct-clausula p{font-size:12px;color:var(--gray-m);line-height:1.7;}
-.ct-clausula p strong{color:var(--gray-d);}
-.ct-clausula p .destaque{background:var(--blue-ll);color:var(--blue-m);padding:1px 6px;border-radius:3px;font-weight:600;}
-.btn-gerar-ct{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px;background:var(--green);color:white;border:none;border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px;}
-.btn-gerar-ct:hover{background:#15803d;transform:translateY(-1px);box-shadow:0 6px 20px rgba(22,101,52,.25);}
-.btn-gerar-ct:disabled{background:var(--gray-m);cursor:not-allowed;transform:none;box-shadow:none;}
-.ct-actions{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;}
-.btn-ct-print{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:var(--navy);color:white;border:none;border-radius:7px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
-.btn-ct-print:hover{background:var(--blue);}
-.btn-ct-copy{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:white;color:var(--navy);border:1.5px solid var(--border);border-radius:7px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
-.btn-ct-copy:hover{background:var(--gray-l);}
-.ct-preview{background:white;border:1px solid var(--border);border-radius:10px;padding:40px 48px;margin-top:24px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:none;font-family:'Georgia',serif;}
-.ct-preview.show{display:block;}
-.ct-preview h1{font-size:18px;text-align:center;color:#0a1f3c;margin-bottom:4px;font-weight:700;}
-.ct-preview h2{font-size:14px;text-align:center;color:#2258a5;margin-bottom:24px;font-weight:400;}
-.ct-preview .partes{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;background:#eef4fd;padding:16px;border-radius:6px;}
-.ct-preview .parte h5{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#6b7280;margin-bottom:6px;font-family:'Source Sans 3',sans-serif;}
-.ct-preview .parte p{font-size:13px;color:#0a1f3c;line-height:1.6;}
-.ct-preview .cla{margin-bottom:16px;}
-.ct-preview .cla h4{font-size:13px;font-weight:700;color:#0a1f3c;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;}
-.ct-preview .cla p{font-size:12px;color:#374151;line-height:1.8;text-align:justify;}
-.ct-preview .assin{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;}
-.ct-preview .assin-blk{text-align:center;}
-.ct-preview .assin-line{border-top:1px solid #0a1f3c;padding-top:8px;font-size:12px;color:#374151;}
-.ct-preview .rodape{text-align:center;font-size:11px;color:#9ca3af;margin-top:32px;padding-top:16px;border-top:1px solid #e5e7eb;font-family:'Source Sans 3',sans-serif;}
-@media print{.topbar,.no-print{display:none!important;}.ct-preview{box-shadow:none;padding:20px;}.ct-actions,.ct-alert,.ct-hero-txt p{display:none!important;}.view{padding-top:0;}}
+    .q-title {
+      font-size: 19px;
+      font-weight: bold;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
 
-/* ── REGIME TRIBUTÁRIO — alertas e badges */
-.regime-alert{
-  margin:18px 0 0;padding:14px 18px;border-radius:8px;
-  border-left:4px solid;display:none;
-}
-.regime-alert.show{display:block;}
-.regime-alert.simples{background:#f0fdf4;border-color:#16a34a;}
-.regime-alert.presumido{background:#eff6ff;border-color:#2258a5;}
-.regime-alert.real{background:#fff7ed;border-color:#c2410c;}
-.regime-alert h5{font-size:13px;font-weight:700;margin-bottom:6px;}
-.regime-alert.simples h5{color:#166534;}
-.regime-alert.presumido h5{color:#1a4a8c;}
-.regime-alert.real h5{color:#c2410c;}
-.regime-alert ul{margin:0;padding-left:18px;}
-.regime-alert li{font-size:12px;line-height:1.7;}
-.regime-alert.simples li{color:#166534;}
-.regime-alert.presumido li{color:#1a4a8c;}
-.regime-alert.real li{color:#c2410c;}
-.regime-badge{
-  display:inline-block;padding:3px 10px;border-radius:12px;
-  font-size:11px;font-weight:700;letter-spacing:.04em;margin-left:8px;
-  vertical-align:middle;
-}
-.regime-badge.simples{background:#dcfce7;color:#166534;}
-.regime-badge.presumido{background:#dbeafe;color:#1e40af;}
-.regime-badge.real{background:#fed7aa;color:#c2410c;}
-/* ── TABELA DE SERVIÇOS DINÂMICA */
-.cmp-regime-row td{transition:background .3s,color .3s,opacity .3s;}
-.cmp-regime-row .regime-included{color:var(--green);font-weight:600;}
-.cmp-regime-row .regime-required{color:var(--orange);font-weight:700;}
-.cmp-regime-row .regime-na{color:var(--gray-m);opacity:.5;}
-/* ── SEÇÃO DE ENTREGAS POR REGIME */
-.entregas-regime{
-  background:white;border:1px solid var(--border);border-radius:10px;
-  margin-top:24px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06);
-  display:none;
-}
-.entregas-regime.show{display:block;}
-.er-hdr{padding:18px 24px;display:flex;align-items:center;gap:12px;}
-.er-hdr h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;}
-.er-body{padding:0 24px 20px;}
-.er-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;}
-@media(max-width:600px){.er-grid{grid-template-columns:1fr;}}
-.er-item{padding:12px 14px;border-radius:7px;border:1px solid var(--border);}
-.er-item.incluido{background:var(--green-l);border-color:#a7f3d0;}
-.er-item.obrigatorio{background:var(--orange-l);border-color:#fdba74;}
-.er-item.nao-incluso{background:var(--gray-l);border-color:var(--border);opacity:.6;}
-.er-item h4{font-size:12px;font-weight:700;margin-bottom:3px;}
-.er-item.incluido h4{color:var(--green);}
-.er-item.obrigatorio h4{color:var(--orange);}
-.er-item.nao-incluso h4{color:var(--gray-m);}
-.er-item p{font-size:11px;line-height:1.5;color:var(--gray-m);}
-.er-badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;margin-bottom:6px;display:inline-block;}
-.er-badge.inc{background:#dcfce7;color:#166534;}
-.er-badge.obr{background:#fed7aa;color:#c2410c;}
-.er-badge.nao{background:var(--gray-l);color:var(--gray-m);}
-</style>
+    .q-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    .opt-card:hover {
+      border-color: var(--gold);
+      background: #fffdf8;
+    }
+
+    .opt-card.selected {
+      border-color: var(--navy);
+      background: var(--soft);
+    }
+
+    .opt-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      margin-top: 2px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .opt-card.selected .opt-circle {
+      border-color: var(--navy);
+    }
+
+    .opt-card.selected .opt-circle::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .opt-letter {
+      font-weight: bold;
+      color: var(--navy);
+      margin-right: 6px;
+    }
+
+    .err-msg {
+      color: #b91c1c;
+      font-size: 13px;
+      font-weight: bold;
+      margin-top: 12px;
+      min-height: 18px;
+    }
+
+    .card-footer {
+      padding: 16px 22px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 11px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: #cbd5e1;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .result-panel {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .result-panel.show {
+      display: block;
+    }
+
+    .solution-box {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 20px 22px;
+      border-radius: 8px;
+      border-left: 4px solid var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .solution-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      font-weight: bold;
+    }
+
+    .solution-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 6px 0;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .score-card {
+      background: var(--soft);
+      border: 1px solid #d4e3f7;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .score-label {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+    }
+
+    .score-val {
+      font-size: 26px;
+      font-weight: bold;
+      color: var(--navy);
+      margin: 6px 0 4px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .meta-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #ffffff;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .log-item {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 12px 14px;
+      background: #fcfcfd;
+    }
+
+    .li-q {
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+    }
+
+    .li-a {
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: bold;
+      margin: 3px 0;
+    }
+
+    .li-p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .grid-2,
+      .score-grid,
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<!-- ── BARRA DE NAVEGAÇÃO SUPERIOR (3 ABAS COMPLETAS) -->
-<div class="topbar">
-  <button class="tab-btn active" id="tab1" onclick="goTo(1)">
-    <span class="tab-num">1</span> Diagnóstico
-  </button>
-  <button class="tab-btn" id="tab2" onclick="goTo(2)">
-    <span class="tab-num">2</span> Proposta
-  </button>
-  <button class="tab-btn" id="tab3" onclick="goTo(3)" style="opacity:.4;pointer-events:none;">
-    <span class="tab-num">3</span> Contrato
-  </button>
-  <div class="topbar-spacer"></div>
-  <button class="btn-print-top no-print" onclick="window.print()">🖨 Imprimir</button>
-</div>
-
-<!-- ═══════════════════════════════════════════════
-     VIEW 1 — DIAGNÓSTICO
-════════════════════════════════════════════════ -->
-<div class="view active" id="view1">
-<div class="diag-wrap">
-
-  <div class="diag-hero">
-    <h1>Diagnóstico<br><em>BPO Financeiro</em></h1>
-    <p>Preencha os dados do cliente. A proposta será gerada automaticamente com os 3 planos e preços calculados.</p>
-    <div class="diag-badges">
-      <span class="diag-badge">⚡ Proposta automática</span>
-      <span class="diag-badge">💰 3 planos calculados</span>
-      <span class="diag-badge">📄 Pronto para enviar</span>
-    </div>
-  </div>
-
-  <!-- ESCRITÓRIO -->
-  <div class="office-setup">
-    <h3>Dados do Escritório (aparece na proposta)</h3>
-    <div class="office-row">
-      <div class="field">
-        <label>Logo do escritório</label>
-        <div class="logo-upload-field" onclick="document.getElementById('logoInput').click()">
-          <img id="logoPreview" class="logo-preview" src="" alt="">
-          <span class="logo-placeholder-text" id="logoPlaceholderText">📎 Clique para carregar logo (PNG, JPG)</span>
-        </div>
-        <input type="file" id="logoInput" accept="image/*" onchange="loadLogo(this)">
-      </div>
-      <div class="field">
-        <label>Nome do escritório <span class="req">*</span></label>
-        <input type="text" id="of-nome" placeholder="Ex: T&C BPO & Gestão Financeira" value="T&C BPO & Gestão Financeira">
-      </div>
-      <div class="field">
-        <label>Especialidade / Slogan</label>
-        <input type="text" id="of-sub" placeholder="BPO Financeiro · Gestão Empresarial" value="BPO Financeiro · Gestão Empresarial">
-      </div>
-      <div class="field">
-        <label>E-mail do contador (cópia do aceite)</label>
-        <input type="email" id="of-email" placeholder="contato@tcbpoegestao.com" value="contato@tcbpoegestao.com">
-      </div>
-      <div class="field">
-        <label>WhatsApp do contador <span class="req">*</span></label>
-        <div class="hint">Com DDI e DDD — ex: 5511999998888 (sem espaços ou símbolos)</div>
-        <input type="tel" id="of-wpp" placeholder="5511999998888">
+  <div class="container">
+    <div class="brand-bar">
+      <div>
+        <div class="brand-sub">Diagnóstico de Maturidade Financeira</div>
+        <div class="brand-title">T&amp;C BPO &amp; Gestão Financeira</div>
       </div>
     </div>
-  </div>
 
-  <!-- BLOCO 1: IDENTIFICAÇÃO -->
-  <div class="form-card">
-    <div class="form-card-header">
-      <div class="card-num">1</div>
-      <div><h2>Identificação do Cliente</h2><p>Dados que aparecem na proposta</p></div>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div id="top-fill" class="progress-fill"></div>
+      </div>
+      <div id="top-step-txt" class="progress-label">Pergunta 1 de 7</div>
     </div>
-    <div class="form-card-body">
-      <div class="grid-2">
-        <div class="field"><label>Nome do responsável <span class="req">*</span></label><input type="text" id="cl-nome" placeholder="Nome completo"></div>
-        <div class="field"><label>Cargo / Função</label><input type="text" id="cl-cargo" placeholder="Ex: Sócio, Diretor Financeiro"></div>
-        <div class="field"><label>Empresa <span class="req">*</span></label><input type="text" id="cl-empresa" placeholder="Nome da empresa"></div>
-        <div class="field"><label>Segmento</label><input type="text" id="cl-segmento" placeholder="Ex: Varejo, Serviços, Saúde"></div>
-        <div class="field"><label>WhatsApp</label><input type="tel" id="cl-wpp" placeholder="(11) 99999-9999"></div>
-        <div class="field"><label>E-mail</label><input type="email" id="cl-email" placeholder="cliente@empresa.com.br"></div>
-      </div>
-    </div>
-  </div>
 
-  <!-- BLOCO 2: PERFIL -->
-  <div class="form-card">
-    <div class="form-card-header">
-      <div class="card-num">2</div>
-      <div><h2>Perfil da Empresa</h2><p>Define os multiplicadores de preço</p></div>
-    </div>
-    <div class="form-card-body">
-      <div class="field">
-        <label>Tipo de empresa <span class="req">*</span></label>
-        <div class="pills">
-          <div class="pill"><input type="radio" name="tipo" id="t1" value="Prestação de Serviços"><label for="t1"><span class="pill-dot"></span>Prestação de Serviços</label></div>
-          <div class="pill"><input type="radio" name="tipo" id="t2" value="Comércio"><label for="t2"><span class="pill-dot"></span>Comércio</label></div>
-          <div class="pill"><input type="radio" name="tipo" id="t3" value="Indústria"><label for="t3"><span class="pill-dot"></span>Indústria</label></div>
-          <div class="pill"><input type="radio" name="tipo" id="t4" value="Misto"><label for="t4"><span class="pill-dot"></span>Misto</label></div>
-        </div>
-      </div>
-      <div class="field" style="margin-top:16px">
-        <label>Regime tributário <span class="req">*</span></label>
-        <div class="pills">
-          <div class="pill"><input type="radio" name="regime" id="r1" value="Simples Nacional" onchange="atualizarRegime()"><label for="r1"><span class="pill-dot"></span>Simples Nacional</label></div>
-          <div class="pill"><input type="radio" name="regime" id="r2" value="Lucro Presumido" onchange="atualizarRegime()"><label for="r2"><span class="pill-dot"></span>Lucro Presumido</label></div>
-          <div class="pill"><input type="radio" name="regime" id="r3" value="Lucro Real" onchange="atualizarRegime()"><label for="r3"><span class="pill-dot"></span>Lucro Real</label></div>
-        </div>
-
-        <!-- ALERTA DINÂMICO POR REGIME -->
-        <div class="regime-alert simples" id="alert-simples">
-          <h5>✅ Simples Nacional — Complexidade financeira padrão</h5>
-          <ul>
-            <li>Fluxo de caixa com nível de detalhe simplificado</li>
-            <li>Conciliação bancária mensal — volume operacional menor</li>
-            <li>DRE Gerencial trimestral atende bem o perfil</li>
-            <li>Segregação de receitas e custos em nível básico</li>
-            <li>Menor volume de lançamentos e movimentações</li>
-            <li><strong>Multiplicador de preço: 1,0× (base)</strong></li>
-          </ul>
-        </div>
-        <div class="regime-alert presumido" id="alert-presumido">
-          <h5>📋 Lucro Presumido — Complexidade financeira intermediária</h5>
-          <ul>
-            <li>Fluxo de caixa semanal recomendado — maior volume de movimentações</li>
-            <li>DRE Gerencial mensal necessária para acompanhar a performance</li>
-            <li>Conciliação bancária mais detalhada — mais contas e transações</li>
-            <li>Segregação de receitas por categoria para apoiar decisões</li>
-            <li>Relatórios com maior nível de detalhe e frequência</li>
-            <li><strong>Multiplicador de preço: 1,2× — 20% acima do Simples</strong></li>
-          </ul>
-        </div>
-        <div class="regime-alert real" id="alert-real">
-          <h5>⚠️ Lucro Real — Alta complexidade operacional</h5>
-          <ul>
-            <li>Fluxo de caixa diário — essencial para o perfil de alta movimentação</li>
-            <li>DRE Gerencial mensal com alto nível de detalhamento e análise</li>
-            <li>Conciliação bancária semanal — múltiplas contas, alto volume</li>
-            <li>Controle analítico de custos por centro de resultado</li>
-            <li>Relatórios de projeção e análise de desvios frequentes</li>
-            <li>Reunião mensal de resultados praticamente indispensável</li>
-            <li>Maior dedicação do operador financeiro por cliente</li>
-            <li><strong>Multiplicador de preço: 1,5× — 50% acima do Simples</strong></li>
-          </ul>
-        </div>
-      </div>
-      <div class="field" style="margin-top:16px">
-        <label>Faturamento médio mensal</label>
-        <div class="pills">
-          <div class="pill"><input type="radio" name="fat" id="f1" value="Até R$ 30 mil"><label for="f1"><span class="pill-dot"></span>Até R$ 30 mil</label></div>
-          <div class="pill"><input type="radio" name="fat" id="f2" value="R$ 30 a 100 mil"><label for="f2"><span class="pill-dot"></span>R$ 30–100 mil</label></div>
-          <div class="pill"><input type="radio" name="fat" id="f3" value="R$ 100 a 300 mil"><label for="f3"><span class="pill-dot"></span>R$ 100–300 mil</label></div>
-          <div class="pill"><input type="radio" name="fat" id="f4" value="Acima de R$ 300 mil"><label for="f4"><span class="pill-dot"></span>Acima de R$ 300 mil</label></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BLOCO 3: VOLUME -->
-  <div class="form-card">
-    <div class="form-card-header">
-      <div class="card-num">3</div>
-      <div><h2>Volume Operacional</h2><p>Calcula os adicionais automaticamente</p></div>
-    </div>
-    <div class="form-card-body">
-      <div class="grid-2">
-        <div class="field">
-          <label>Contas bancárias ativas <span class="req">*</span></label>
-          <div class="hint">Correntes + poupanças + contas digitais</div>
-          <input type="number" id="vol-contas" min="1" max="50" placeholder="Ex: 2" value="2">
-        </div>
-        <div class="field">
-          <label>Funcionários na folha</label>
-          <input type="number" id="vol-func" min="0" max="999" placeholder="0 se não tiver" value="0">
-        </div>
-      </div>
-      <div class="field" style="margin-top:4px">
-        <label>NFs emitidas / mês (saída) <span class="req">*</span></label>
-        <div class="pills">
-          <div class="pill"><input type="radio" name="nfs" id="ns1" value="Até 20" data-v="0"><label for="ns1"><span class="pill-dot"></span>Até 20</label></div>
-          <div class="pill"><input type="radio" name="nfs" id="ns2" value="21 a 50" data-v="0"><label for="ns2"><span class="pill-dot"></span>21 a 50</label></div>
-          <div class="pill"><input type="radio" name="nfs" id="ns3" value="51 a 150" data-v="80"><label for="ns3"><span class="pill-dot"></span>51 a 150</label></div>
-          <div class="pill"><input type="radio" name="nfs" id="ns4" value="151 a 300" data-v="160"><label for="ns4"><span class="pill-dot"></span>151 a 300</label></div>
-          <div class="pill"><input type="radio" name="nfs" id="ns5" value="Acima de 300" data-v="250"><label for="ns5"><span class="pill-dot"></span>Acima de 300</label></div>
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px">
-        <label>NFs recebidas / mês (entrada)</label>
-        <div class="pills">
-          <div class="pill"><input type="radio" name="nfe" id="ne1" value="Até 30" data-v="0"><label for="ne1"><span class="pill-dot"></span>Até 30</label></div>
-          <div class="pill"><input type="radio" name="nfe" id="ne2" value="31 a 80" data-v="0"><label for="ne2"><span class="pill-dot"></span>31 a 80</label></div>
-          <div class="pill"><input type="radio" name="nfe" id="ne3" value="81 a 200" data-v="60"><label for="ne3"><span class="pill-dot"></span>81 a 200</label></div>
-          <div class="pill"><input type="radio" name="nfe" id="ne4" value="Acima de 200" data-v="120"><label for="ne4"><span class="pill-dot"></span>Acima de 200</label></div>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-top:14px">
-        <div class="field">
-          <label>Pagamentos / mês <span class="req">*</span></label>
-          <div class="pills col">
-            <div class="pill"><input type="radio" name="pgt" id="pg1" value="Até 20" data-v="0"><label for="pg1"><span class="pill-dot"></span>Até 20</label></div>
-            <div class="pill"><input type="radio" name="pgt" id="pg2" value="21 a 50" data-v="0"><label for="pg2"><span class="pill-dot"></span>21 a 50</label></div>
-            <div class="pill"><input type="radio" name="pgt" id="pg3" value="51 a 100" data-v="80"><label for="pg3"><span class="pill-dot"></span>51 a 100</label></div>
-            <div class="pill"><input type="radio" name="pgt" id="pg4" value="Acima de 100" data-v="150"><label for="pg4"><span class="pill-dot"></span>Acima de 100</label></div>
-          </div>
-        </div>
-        <div class="field">
-          <label>Recebimentos / mês <span class="req">*</span></label>
-          <div class="pills col">
-            <div class="pill"><input type="radio" name="rec" id="rb1" value="Até 30" data-v="0"><label for="rb1"><span class="pill-dot"></span>Até 30</label></div>
-            <div class="pill"><input type="radio" name="rec" id="rb2" value="31 a 80" data-v="0"><label for="rb2"><span class="pill-dot"></span>31 a 80</label></div>
-            <div class="pill"><input type="radio" name="rec" id="rb3" value="81 a 150" data-v="60"><label for="rb3"><span class="pill-dot"></span>81 a 150</label></div>
-            <div class="pill"><input type="radio" name="rec" id="rb4" value="Acima de 150" data-v="120"><label for="rb4"><span class="pill-dot"></span>Acima de 150</label></div>
-          </div>
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px">
-        <label>Recebe pagamentos por cartão?</label>
-        <div class="pills">
-          <div class="pill"><input type="radio" name="cartao" id="ca1" value="Sim" data-v="120"><label for="ca1"><span class="pill-dot"></span>Sim — tem maquininha ou gateway</label></div>
-          <div class="pill"><input type="radio" name="cartao" id="ca2" value="Não" data-v="0"><label for="ca2"><span class="pill-dot"></span>Não</label></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BLOCO 4: SITUAÇÃO ATUAL -->
-  <div class="form-card">
-    <div class="form-card-header">
-      <div class="card-num">4</div>
-      <div><h2>Situação Atual</h2><p>Ajusta custo de implantação</p></div>
-    </div>
-    <div class="form-card-body">
-      <div class="field">
-        <label>Sistema financeiro atual <span class="req">*</span></label>
-        <div class="pills">
-          <div class="pill"><input type="radio" name="sis" id="si1" value="Sim — ERP completo" data-v="0"><label for="si1"><span class="pill-dot"></span>ERP completo</label></div>
-          <div class="pill"><input type="radio" name="sis" id="si2" value="Sim — sistema básico" data-v="0"><label for="si2"><span class="pill-dot"></span>Sistema básico</label></div>
-          <div class="pill"><input type="radio" name="sis" id="si3" value="Planilhas" data-v="100"><label for="si3"><span class="pill-dot"></span>Só planilhas</label></div>
-          <div class="pill"><input type="radio" name="sis" id="si4" value="Sem sistema" data-v="200"><label for="si4"><span class="pill-dot"></span>Sem sistema</label></div>
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px">
-        <label>Nível de organização financeira</label>
-        <div class="pills">
-          <div class="pill"><input type="radio" name="org" id="or1" value="Alta" data-v="0"><label for="or1"><span class="pill-dot"></span>Alta — tudo organizado</label></div>
-          <div class="pill"><input type="radio" name="org" id="or2" value="Média" data-v="0"><label for="or2"><span class="pill-dot"></span>Média — com lacunas</label></div>
-          <div class="pill"><input type="radio" name="org" id="or3" value="Baixa" data-v="150"><label for="or3"><span class="pill-dot"></span>Baixa — desorganizado</label></div>
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px">
-        <label>Principais dores (pode marcar várias)</label>
-        <div class="pills">
-          <div class="pill"><input type="checkbox" name="dor" id="d1" value="Não sabe o lucro real"><label for="d1"><span class="pill-sq"></span>Não sabe o lucro real</label></div>
-          <div class="pill"><input type="checkbox" name="dor" id="d2" value="Fluxo de caixa no improviso"><label for="d2"><span class="pill-sq"></span>Fluxo de caixa no improviso</label></div>
-          <div class="pill"><input type="checkbox" name="dor" id="d3" value="Inadimplência descontrolada"><label for="d3"><span class="pill-sq"></span>Inadimplência descontrolada</label></div>
-          <div class="pill"><input type="checkbox" name="dor" id="d4" value="Falta de relatórios"><label for="d4"><span class="pill-sq"></span>Falta de relatórios</label></div>
-          <div class="pill"><input type="checkbox" name="dor" id="d5" value="Decisões sem números"><label for="d5"><span class="pill-sq"></span>Decisões sem números</label></div>
-        </div>
-      </div>
-      <div class="field" style="margin-top:14px">
-        <label>Observações para a proposta</label>
-        <textarea id="cl-obs" rows="3" placeholder="Situações específicas, necessidades extras ou pontos importantes..."></textarea>
-      </div>
-    </div>
-  </div>
-
-  <button class="btn-gerar" onclick="gerarProposta()">
-    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-    Gerar Proposta Agora
-  </button>
-
-</div>
-</div><!-- /view1 -->
-
-<!-- ═══════════════════════════════════════════════
-     VIEW 2 — PROPOSTA
-════════════════════════════════════════════════ -->
-<div class="view" id="view2">
-<div class="prop-wrap">
-
-  <!-- CAPA -->
-  <div class="prop-hero">
-    <div class="hero-top">
-      <div class="office-brand">
-        <div class="logo-area"><img id="p-logo" src="" alt="" style="display:none"><span class="logo-none" id="p-logo-ph">LOGO</span></div>
-        <div class="office-name" id="p-office">Nome do Escritório</div>
-        <div class="office-sub" id="p-office-sub">BPO Financeiro · Gestão Empresarial</div>
-      </div>
-      <div class="prop-meta">
-        <div class="prop-num">Proposta Nº <span id="p-num"></span></div>
-        <div class="prop-date" id="p-date"></div>
-      </div>
-    </div>
-    <div class="gold-line"></div>
-    <div class="hero-body">
-      <div class="hero-eyebrow">Proposta Comercial de Serviços</div>
-      <h1 class="hero-title">BPO Financeiro<br><em>sob medida</em></h1>
-      <p class="hero-client">Preparada para <span id="p-client">—</span> · <span id="p-company">—</span></p>
-      <div class="hero-hl">
-        <div class="hl-item"><span class="hl-num">3</span><span class="hl-lbl">Planos</span></div>
-        <div class="hl-item"><span class="hl-num">5</span><span class="hl-lbl">Serviços</span></div>
-        <div class="hl-item"><span class="hl-num">30%</span><span class="hl-lbl">Desconto até <span id="p-deadline"></span></span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SOBRE O BPO -->
-  <div class="psec">
-    <div class="psec-inner">
-      <div class="sec-eye">Contexto</div>
-      <h2 class="sec-ttl">O que é BPO Financeiro e o que muda para você</h2>
-      <div class="sec-body">
-        <p>BPO Financeiro é a <strong>terceirização estratégica da gestão financeira</strong> da sua empresa — da mesma forma que você tem um contador para a parte fiscal, você passa a ter especialistas cuidando do dia a dia financeiro.</p>
-        <p>Para a <strong id="p-company-2">sua empresa</strong>, isso significa fluxo de caixa atualizado, contas sob controle, relatórios mensais e decisões com base em números reais — sem precisar contratar um funcionário interno.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- DIAGNÓSTICO -->
-  <div class="psec">
-    <div class="psec-inner">
-      <div class="sec-eye">Diagnóstico</div>
-      <h2 class="sec-ttl">Perfil mapeado da empresa</h2>
-      <div class="sec-body"><p>Esta proposta foi construída com base no diagnóstico realizado. Todos os valores refletem a realidade operacional da <span id="p-company-3">empresa</span>.</p></div>
-      <div class="diag-grid" id="p-diag"></div>
-
-      <!-- ENTREGAS POR REGIME -->
-      <div class="entregas-regime" id="entregas-regime">
-        <div class="er-hdr" id="er-hdr">
-          <div>
-            <h3 id="er-titulo">Serviços incluídos para este regime</h3>
-            <p style="font-size:12px;color:var(--gray-m);margin-top:2px;" id="er-subtitulo">Com base no regime tributário do cliente</p>
-          </div>
-        </div>
-        <div class="er-body">
-          <p style="font-size:12px;color:var(--gray-m);margin-bottom:8px;">
-            <span style="background:#dcfce7;color:#166534;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;">PADRÃO</span> Incluso em todos os planos &nbsp;
-            <span style="background:var(--gray-l);color:var(--gray-m);padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;">OPCIONAL</span> Disponível em planos superiores
-          </p>
-          <p style="font-size:11px;background:#fff7ed;border-left:3px solid #c2410c;padding:8px 12px;border-radius:0 6px 6px 0;margin-bottom:4px;color:#c2410c;">
-            <strong>⚠️ Importante:</strong> O BPO Financeiro cobre exclusivamente a gestão financeira operacional. Declarações fiscais, obrigações acessórias (SPED, DCTF, ECF) e apuração de impostos são serviços contábeis/tributários — não fazem parte do BPO Financeiro.
-          </p>
-          <div class="er-grid" id="er-grid"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PLANOS -->
-  <div class="psec">
-    <div class="psec-inner">
-      <div class="sec-eye">Proposta</div>
-      <h2 class="sec-ttl">Escolha o plano ideal para sua empresa</h2>
-      <div class="sec-body"><p>Desenvolvemos três planos progressivos. O <strong>Plano Estruturado</strong> é o mais indicado para o seu perfil — equilibra custo-benefício e cobre todos os pontos críticos do diagnóstico.</p></div>
-      <div class="plans-grid">
-        <div class="plan" id="pc1">
-          <div class="pn">Essencial</div>
-          <div class="pdesc">Organização básica e controle inicial do financeiro</div>
-          <div class="pp" id="pp1">R$ —</div>
-          <div class="pper">por mês · mensalidade fixa <span>MENSAL</span></div>
-          <ul class="svcs">
-            <li class="svc">Contas a Pagar / Receber<br><small style="opacity:.6">Lançamento e baixa</small></li>
-            <li class="svc">Conciliação Bancária<br><small style="opacity:.6">Mensal · até 2 contas</small></li>
-            <li class="svc">Relatório Gerencial<br><small style="opacity:.6">Trimestral simplificado</small></li>
-            <li class="svc">Suporte e-mail / WhatsApp</li>
-            <li class="svc off">Fluxo de Caixa Semanal</li>
-            <li class="svc off">DRE Mensal com Análise</li>
-          </ul>
-          <div class="pnote">Upgrade disponível a qualquer momento</div>
-          <button class="btn-plan btn-outline" onclick="selPlan(1)">Escolher Essencial</button>
-        </div>
-        <div class="plan feat" id="pc2">
-          <div class="feat-badge">⭐ RECOMENDADO</div>
-          <div class="pn">Estruturado</div>
-          <div class="pdesc">Controle real e decisões baseadas em dados</div>
-          <div class="pp" id="pp2">R$ —</div>
-          <div class="pper" style="color:rgba(255,255,255,.45)">por mês · mensalidade fixa <span>MENSAL</span></div>
-          <ul class="svcs">
-            <li class="svc">Contas a Pagar / Receber<br><small style="opacity:.6">Lançamento, baixa e relatório aging</small></li>
-            <li class="svc">Conciliação Bancária<br><small style="opacity:.6">Mensal · todas as contas</small></li>
-            <li class="svc">Fluxo de Caixa Semanal<br><small style="opacity:.6">Projeção + realizado</small></li>
-            <li class="svc">DRE Mensal com Análise</li>
-            <li class="svc">Suporte WhatsApp comercial</li>
-            <li class="svc off">Obrigações Fiscais</li>
-          </ul>
-          <div class="pnote">Plano mais contratado · Cobre 90% das necessidades</div>
-          <button class="btn-plan btn-gold" onclick="selPlan(2)">Escolher Estruturado</button>
-        </div>
-        <div class="plan" id="pc3">
-          <div class="pn">Estratégico</div>
-          <div class="pdesc">Gestão financeira completa para empresas em crescimento</div>
-          <div class="pp" id="pp3">R$ —</div>
-          <div class="pper">por mês · mensalidade fixa <span>MENSAL</span></div>
-          <ul class="svcs">
-            <li class="svc">Contas a Pagar / Receber<br><small style="opacity:.6">Lançamento, baixa e alertas</small></li>
-            <li class="svc">Conciliação Bancária<br><small style="opacity:.6">Semanal · todas as contas</small></li>
-            <li class="svc">Fluxo de Caixa Diário<br><small style="opacity:.6">Projeção de 60 dias</small></li>
-            <li class="svc">DRE + Reunião Mensal</li>
-            <li class="svc">Obrigações Fiscais</li>
-            <li class="svc">Suporte Prioritário · 2h</li>
-          </ul>
-          <div class="pnote">Gestão completa · Ideal acima de R$ 150 mil/mês</div>
-          <button class="btn-plan btn-outline" onclick="selPlan(3)">Escolher Estratégico</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- COMPARATIVO -->
-  <div class="psec">
-    <div class="psec-inner">
-      <div class="sec-eye">Comparativo</div>
-      <h2 class="sec-ttl">O que está incluído em cada plano</h2>
-      <table class="cmp-table">
-        <thead><tr>
-          <th>Serviço</th>
-          <th class="th1">Essencial<br><small id="cmp1" style="opacity:.6;font-weight:400"></small></th>
-          <th class="th2">Estruturado<br><small id="cmp2" style="opacity:.6;font-weight:400"></small></th>
-          <th class="th3">Estratégico<br><small id="cmp3" style="opacity:.6;font-weight:400"></small></th>
-        </tr></thead>
-        <tbody>
-          <tr><td>Contas a Pagar / Receber</td><td class="ck">✓<span class="lv">Lançamento e baixa</span></td><td class="ck c2">✓<span class="lv">+ relatório aging</span></td><td class="ck">✓<span class="lv">+ alertas</span></td></tr>
-          <tr><td>Conciliação Bancária</td><td class="ck">✓<span class="lv">Mensal · até 2 contas</span></td><td class="ck c2">✓<span class="lv">Mensal · todas</span></td><td class="ck">✓<span class="lv">Semanal · todas</span></td></tr>
-          <tr><td>Fluxo de Caixa</td><td class="nx">—</td><td class="ck c2">✓<span class="lv">Semanal</span></td><td class="ck">✓<span class="lv">Diário · 60 dias</span></td></tr>
-          <tr class="cmp-regime-row" id="row-dre"><td>Relatório Gerencial / DRE<span class="regime-badge" id="badge-dre"></span></td><td class="ck" id="dre-p1">✓<span class="lv">Trimestral</span></td><td class="ck c2" id="dre-p2">✓<span class="lv">Mensal com análise</span></td><td class="ck" id="dre-p3">✓<span class="lv">Mensal + reunião</span></td></tr>
-          <tr class="cmp-regime-row" id="row-obrigacoes"><td>Obrigações Fiscais <small style="color:var(--gray-m);font-size:10px;font-weight:400;">(não incluso no BPO)</small><span class="regime-badge" id="badge-obr"></span></td><td class="nx" id="obr-p1">—</td><td class="nx c2" id="obr-p2">—</td><td class="ck" id="obr-p3">✓</td></tr>
-          <tr><td>Consultoria Financeira</td><td class="nx">—</td><td class="nx c2">—</td><td class="ck">✓<span class="lv">Reunião mensal</span></td></tr>
-          <tr><td>Suporte</td><td>E-mail / WhatsApp</td><td class="c2">WhatsApp comercial</td><td>Prioritário · 2h</td></tr>
-          <tr><td><strong>Valor mensal</strong></td><td><strong id="cmp1b">—</strong></td><td class="c2"><strong id="cmp2b">—</strong></td><td><strong id="cmp3b">—</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- TERMOS -->
-  <div class="psec">
-    <div class="psec-inner">
-      <div class="sec-eye">Condições Contratuais</div>
-      <h2 class="sec-ttl">Regras, cancelamento e SLA</h2>
-      <div class="terms-grid">
-        <div class="term-card"><h4>Mensalidade e Cobrança</h4><ul>
-          <li>Faturamento no 1º dia útil de cada mês</li>
-          <li>Vencimento em 5 dias após emissão</li>
-          <li>Reajuste anual pelo IPCA</li>
-          <li>Sem taxa de adesão</li>
-          <li>5% de desconto no pagamento anual</li>
-        </ul></div>
-        <div class="term-card"><h4>Cancelamento</h4><ul>
-          <li>Aviso prévio de 30 dias por escrito</li>
-          <li>Sem multa após 3 meses de contrato</li>
-          <li>Entrega de todos os arquivos e relatórios</li>
-          <li>Suporte de transição por 15 dias</li>
-          <li>Fidelidade mínima: 3 meses</li>
-        </ul></div>
-        <div class="term-card"><h4>SLA — Nível de Serviço</h4><ul>
-          <li>Relatórios entregues até dia 10</li>
-          <li>Fluxo de caixa atualizado toda sexta</li>
-          <li>Retorno em até 24h — Essencial</li>
-          <li>Retorno em até 4h — Estruturado</li>
-          <li>Retorno em até 2h — Estratégico</li>
-        </ul></div>
-        <div class="term-card"><h4>LGPD e Confidencialidade</h4><ul>
-          <li>Dados tratados conforme Lei 13.709/18</li>
-          <li>Sigilo total sobre informações financeiras</li>
-          <li>Acesso restrito a profissionais autorizados</li>
-          <li>Contrato de confidencialidade (NDA) incluso</li>
-          <li>Dados excluídos após 5 anos</li>
-        </ul></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PAINEL DE REGISTRO DA PROPOSTA -->
-  <div class="psec no-print" id="painel-registro" style="display:none;">
-    <div class="psec-inner" style="padding:28px 52px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+    <div id="lead-card" class="card">
+      <div class="card-header">
+        <span class="step-badge">i</span>
         <div>
-          <div class="sec-eye">Registro</div>
-          <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--navy);font-weight:700;margin-bottom:4px;">
-            Proposta Nº <span id="reg-num" style="color:var(--blue-m);">—</span>
+          <div class="card-header-sub">Dados para o relatório diagnóstico</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid-2">
+          <div class="field">
+            <label for="cli-nome">Seu nome</label>
+            <input id="cli-nome" type="text" placeholder="Ex.: João Silva" />
           </div>
-          <div style="font-size:13px;color:var(--gray-m);">
-            <span id="reg-empresa">—</span> · <span id="reg-plano">—</span> · <span id="reg-valor">—</span>
+          <div class="field">
+            <label for="cli-empresa">Empresa</label>
+            <input id="cli-empresa" type="text" placeholder="Ex.: Empresa XYZ Ltda" />
+          </div>
+          <div class="field">
+            <label for="cli-wpp">WhatsApp</label>
+            <input id="cli-wpp" type="text" placeholder="Ex.: (11) 99999-9999" />
+          </div>
+          <div class="field">
+            <label for="cli-email">E-mail</label>
+            <input id="cli-email" type="email" placeholder="Ex.: contato@empresa.com.br" />
           </div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button onclick="salvarPDF('nao-aceita')"
-            style="display:flex;align-items:center;gap:7px;padding:10px 16px;background:var(--orange-l);color:var(--orange);border:1.5px solid #fdba74;border-radius:7px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Salvar — Não Aceita
-          </button>
-          <button onclick="salvarPDF('aceita')"
-            style="display:flex;align-items:center;gap:7px;padding:10px 16px;background:var(--green-l);color:var(--green);border:1.5px solid #86efac;border-radius:7px;font-family:'Source Sans 3',sans-serif;font-size:13px;font-weight:600;cursor:pointer;">
-            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Salvar — Aceita
-          </button>
-        </div>
-      </div>
-      <div id="nome-arquivo-box" style="display:none;margin-top:14px;background:var(--blue-ll);border:1px solid var(--blue-l);border-radius:7px;padding:12px 16px;">
-        <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:4px;">Nome sugerido para o arquivo PDF:</div>
-        <div style="font-family:monospace;font-size:13px;color:var(--blue-m);background:white;padding:7px 12px;border-radius:5px;border:1px solid var(--blue-l);word-break:break-all;" id="nome-arquivo-sugerido"></div>
-        <div style="font-size:11px;color:var(--gray-m);margin-top:8px;">
-          📁 Salve na pasta <strong id="pasta-sugerida"></strong> do seu Google Drive.<br>
-          Na janela de impressão que vai abrir: selecione <strong>"Salvar como PDF"</strong> e use o nome acima.
-        </div>
       </div>
     </div>
-  </div>
 
-  <div class="urgency no-print">
-    <div class="urg-icon">⏳</div>
-    <div class="urg-text">
-      <h3>Condição especial por tempo limitado</h3>
-      <p>Fechando até <strong id="p-deadline2" style="color:var(--gold)"></strong>, você garante 30% de desconto no primeiro mês do plano escolhido.</p>
-    </div>
-    <div class="urg-disc"><div class="urg-pct">30%</div><div class="urg-lbl">Off no 1º mês</div></div>
-    <div class="timer">Tempo restante: <strong id="timer">calculando...</strong></div>
-  </div>
-
-  <!-- ACEITE -->
-  <div class="accept">
-    <div class="accept-inner">
-      <div class="sec-eye">Aceite da Proposta</div>
-      <h2 class="sec-ttl" style="font-family:'Playfair Display',serif;font-size:26px;color:var(--navy);margin-bottom:8px;">Confirme seu plano e formalize o início</h2>
-      <p style="font-size:14px;color:var(--gray-m);margin-bottom:28px;">Preencha os dados abaixo para aceitar. Você receberá uma cópia por e-mail e nossa equipe entrará em contato em até 24 horas.</p>
-
-      <div class="sel-plan-display">
-        <div><div class="sp-lbl">Plano selecionado</div><div class="sp-name" id="sp-name">Selecione um plano acima</div></div>
-        <div><div class="sp-price" id="sp-price">—</div><div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:2px">por mês</div></div>
-      </div>
-
-      <div class="acc-form">
-        <div class="field"><label>Nome completo *</label><input type="text" id="acc-nome" placeholder="Nome do responsável"></div>
-        <div class="field"><label>Cargo</label><input type="text" id="acc-cargo2" placeholder="Ex: Sócio, Diretor"></div>
-        <div class="field"><label>E-mail do cliente *</label><input type="email" id="acc-email-cl" placeholder="cliente@empresa.com.br"></div>
-        <div class="field"><label>E-mail do contador (cópia) *</label><input type="email" id="acc-email-co" placeholder=""></div>
-        <div class="field"><label>WhatsApp</label><input type="tel" id="acc-wpp" placeholder="(11) 99999-9999"></div>
-        <div class="field"><label>Data desejada de início</label><input type="text" id="acc-inicio" placeholder="Ex: 01/02/2026"></div>
-      </div>
-      <div class="acc-terms">
-        <input type="checkbox" id="terms">
-        <label for="terms">Li e aceito os termos desta proposta, incluindo as condições de mensalidade, cancelamento, SLA e LGPD. Compreendo que o aceite digital tem validade contratual.</label>
-      </div>
-      <button class="btn-accept" onclick="aceitar()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Aceitar Proposta — Confirmar via WhatsApp
-      </button>
-      <p class="acc-copy">Ao aceitar, abre o WhatsApp com uma mensagem pronta para o contador confirmando o plano escolhido e o valor. Nenhuma cobrança é realizada agora.</p>
-    </div>
-  </div>
-
-  <footer>
-    <div class="ft-brand" id="p-footer-office">Escritório · BPO Financeiro</div>
-    <div class="ft-meta">Proposta válida por 10 dias · <span id="p-footer-date"></span><br>Uso exclusivo do destinatário</div>
-  </footer>
-
-</div>
-</div><!-- /view2 -->
-
-
-<!-- ═══ VIEW 3 — CONTRATO ═══ -->
-<div class="view" id="view3">
-<div class="ct-wrap">
-
-  <div class="ct-hero">
-    <div class="ct-hero-txt">
-      <h2>Contrato de Prestação de Serviços</h2>
-      <p id="ct-hero-sub">Preencha os campos complementares e gere o contrato pré-preenchido.</p>
-    </div>
-    <div class="ct-hero-badge" id="ct-badge">✓ Dados carregados da proposta</div>
-  </div>
-
-  <div class="ct-alert">
-    <p><strong>Como funciona:</strong> Os dados do cliente, plano e valor foram carregados automaticamente do aceite da proposta. Complete os campos em branco (CNPJ, endereços, data de início) e clique em "Gerar Contrato". O contrato aparece pronto para imprimir ou salvar como PDF.</p>
-  </div>
-
-  <!-- DADOS DAS PARTES -->
-  <div class="ct-card">
-    <div class="ct-card-hdr">
-      <div class="ct-card-num">1</div>
-      <div><h3>Dados das Partes</h3><p>Contratante (cliente) e Contratada (escritório)</p></div>
-    </div>
-    <div class="ct-card-body">
-      <p style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:12px;">CONTRATANTE (Cliente)</p>
-      <div class="ct-grid">
-        <div class="ct-field">
-          <label>Razão Social / Nome <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-cliente-nome">—</div>
-        </div>
-        <div class="ct-field">
-          <label>CNPJ / CPF <span style="color:var(--red)">* obrigatório</span></label>
-          <input type="text" id="ct-cliente-cnpj" placeholder="00.000.000/0001-00">
-        </div>
-        <div class="ct-field full">
-          <label>Endereço completo <span style="color:var(--red)">* obrigatório</span></label>
-          <input type="text" id="ct-cliente-end" placeholder="Rua, número, bairro, cidade - UF, CEP">
-        </div>
-        <div class="ct-field">
-          <label>E-mail <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-cliente-email">—</div>
-        </div>
-        <div class="ct-field">
-          <label>WhatsApp / Telefone <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-cliente-wpp">—</div>
+    <div id="question-card" class="card">
+      <div class="card-header">
+        <span id="q-step-num" class="step-badge">1</span>
+        <div>
+          <div id="q-hdr-title" style="font-weight:bold;font-size:14px;">PERGUNTA 1</div>
+          <div id="q-hdr-sub" class="card-header-sub">Selecione apenas uma alternativa</div>
         </div>
       </div>
-      <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;">
-      <p style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:12px;">CONTRATADA (Escritório)</p>
-      <div class="ct-grid">
-        <div class="ct-field">
-          <label>Nome do Escritório <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-office-nome">—</div>
+      <div class="card-body">
+        <div id="q-category" class="q-category"></div>
+        <h2 id="q-title" class="q-title"></h2>
+        <p id="q-sub" class="q-sub"></p>
+        <div id="opt-list" class="opt-list"></div>
+        <div id="err-msg" class="err-msg"></div>
+      </div>
+      <div class="card-footer">
+        <button id="btn-back" type="button" class="btn btn-secondary" onclick="voltar()">← Anterior</button>
+        <button id="btn-next" type="button" class="btn btn-primary" onclick="avancar()">Próxima pergunta →</button>
+      </div>
+    </div>
+
+    <div id="result-panel" class="card result-panel">
+      <div class="card-header">
+        <span class="step-badge">✓</span>
+        <div>
+          <div style="font-weight:bold;font-size:15px;">Resultado da Avaliação</div>
+          <div class="card-header-sub">Pontuações independentes de BPO e GFE</div>
         </div>
-        <div class="ct-field">
-          <label>CNPJ do Escritório <span style="color:var(--red)">* obrigatório</span></label>
-          <input type="text" id="ct-office-cnpj" placeholder="00.000.000/0001-00">
+      </div>
+      <div class="card-body">
+        <div id="out-status" class="status-box" style="background:#fef9c3;color:#854d0e;">
+          Aguardando envio...
         </div>
-        <div class="ct-field full">
-          <label>Endereço do Escritório <span style="color:var(--red)">* obrigatório</span></label>
-          <input type="text" id="ct-office-end" placeholder="Rua, número, bairro, cidade - UF, CEP">
+
+        <div class="solution-box">
+          <div class="solution-label">Direcionamento Comercial Recomendado</div>
+          <div id="out-solucao" class="solution-title"></div>
+          <p id="out-solucao-desc" style="font-size:14px;color:#e5e7eb;"></p>
         </div>
-        <div class="ct-field">
-          <label>Cidade do Foro <span style="color:var(--red)">* obrigatório</span></label>
-          <input type="text" id="ct-foro" placeholder="Ex: São Paulo - SP">
+
+        <div class="score-grid">
+          <div class="score-card">
+            <div class="score-label">Pontuação BPO (Rotinas &amp; Execução)</div>
+            <div id="out-bpo-pts" class="score-val"></div>
+            <div id="out-bpo-desc" style="font-size:13px;color:#2d3748;"></div>
+          </div>
+          <div class="score-card">
+            <div class="score-label">Pontuação GFE (Análise, Indicadores &amp; Decisão)</div>
+            <div id="out-gfe-pts" class="score-val"></div>
+            <div id="out-gfe-class" style="font-size:13px;color:#2d3748;"></div>
+          </div>
         </div>
-        <div class="ct-field">
-          <label>Responsável pelo escritório <span style="color:var(--red)">* obrigatório</span></label>
-          <input type="text" id="ct-office-resp" placeholder="Nome do contador responsável">
+
+        <div class="meta-grid">
+          <div class="meta-card">
+            <div class="meta-label">Predominância Identificada</div>
+            <div id="out-predominancia" style="font-size:14px;font-weight:bold;color:var(--navy);"></div>
+          </div>
+          <div class="meta-card">
+            <div class="meta-label">Urgência da Contratação</div>
+            <div id="out-urgencia" style="font-size:14px;font-weight:bold;color:var(--navy);"></div>
+          </div>
         </div>
+
+        <h3 style="font-size:15px;color:var(--navy);margin-top:8px;">Respostas Individuais</h3>
+        <div id="out-log" class="log-list"></div>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="btn btn-secondary" onclick="revisar()">← Revisar respostas</button>
+        <button type="button" class="btn btn-primary" onclick="reiniciar()">Nova avaliação</button>
       </div>
     </div>
   </div>
 
-  <!-- PLANO E VALORES -->
-  <div class="ct-card">
-    <div class="ct-card-hdr">
-      <div class="ct-card-num">2</div>
-      <div><h3>Plano e Valores</h3><p>Carregados automaticamente da proposta aceita</p></div>
-    </div>
-    <div class="ct-card-body">
-      <div class="ct-grid">
-        <div class="ct-field">
-          <label>Plano contratado <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-plano">—</div>
-        </div>
-        <div class="ct-field">
-          <label>Valor mensal <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-valor">—</div>
-        </div>
-        <div class="ct-field">
-          <label>Data de início do serviço <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-inicio">—</div>
-        </div>
-        <div class="ct-field">
-          <label>Data de assinatura do contrato</label>
-          <input type="text" id="ct-data-assin" placeholder="DD/MM/AAAA">
-        </div>
-        <div class="ct-field">
-          <label>Regime tributário <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-regime">—</div>
-        </div>
-        <div class="ct-field">
-          <label>Contas bancárias cobertas <span style="color:var(--green)">✓ automático</span></label>
-          <div class="ct-val preenchido" id="ct-contas">—</div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <script>
+    const MAX_BPO = 75;
+    const MAX_GFE = 88;
 
-  <!-- SLA POR PLANO -->
-  <div class="ct-card">
-    <div class="ct-card-hdr">
-      <div class="ct-card-num">3</div>
-      <div><h3>SLA — Nível de Serviço</h3><p>Definido automaticamente pelo plano escolhido</p></div>
-    </div>
-    <div class="ct-card-body">
-      <table class="ct-sla-table" id="ct-sla-table">
-        <thead><tr><th>Entrega</th><th>Prazo</th><th>Observação</th></tr></thead>
-        <tbody id="ct-sla-body"></tbody>
-      </table>
-    </div>
-  </div>
+    const QUESTOES = [
+      {
+        id: 'q1',
+        num: '1',
+        categoria: 'PERGUNTA 1 — ORGANIZAÇÃO FINANCEIRA',
+        titulo: 'Como funciona a gestão financeira da sua empresa atualmente?',
+        sub: 'Selecione apenas uma alternativa.',
+        opcoes: [
+          { letra: 'A', texto: 'Eu mesmo cuido de praticamente tudo, desde pagamentos até recebimentos.', bpo: 20, gfe: 2 },
+          { letra: 'B', texto: 'Tenho alguém que me ajuda, mas ainda preciso acompanhar e resolver muitas coisas.', bpo: 16, gfe: 3 },
+          { letra: 'C', texto: 'Tenho uma pessoa ou equipe responsável pelo financeiro, mas sinto falta de organização e processos.', bpo: 10, gfe: 4 },
+          { letra: 'D', texto: 'Tenho um financeiro estruturado e organizado, com processos bem definidos, porém não tenho visibilidade dos números.', bpo: 3, gfe: 18 }
+        ]
+      },
+      {
+        id: 'q2',
+        num: '2',
+        categoria: 'PERGUNTA 2 — CONTROLE DAS ROTINAS FINANCEIRAS',
+        titulo: 'Como sua empresa controla contas a pagar, contas a receber e fluxo de caixa?',
+        sub: 'Selecione apenas uma alternativa.',
+        opcoes: [
+          { letra: 'A', texto: 'Faço os controles de maneira manual, por planilhas ou anotações.', bpo: 20, gfe: 2 },
+          { letra: 'B', texto: 'Utilizo um sistema, mas nem sempre os dados estão atualizados ou organizados.', bpo: 16, gfe: 3 },
+          { letra: 'C', texto: 'Tenho controles organizados, mas preciso melhorar o acompanhamento e a confiabilidade das informações.', bpo: 10, gfe: 4 },
+          { letra: 'D', texto: 'Tenho controles atualizados e consigo acompanhar entradas, saídas e saldo financeiro.', bpo: 3, gfe: 5 },
+          { letra: 'E', texto: 'Não conheço bem esses controles ou não sei exatamente o que significam.', bpo: 20, gfe: 3 }
+        ]
+      },
+      {
+        id: 'q3',
+        num: '3',
+        categoria: 'PERGUNTA 3 — LUCRATIVIDADE DO NEGÓCIO',
+        titulo: 'Você sabe quanto realmente sobra para sua empresa depois de pagar todas as contas?',
+        sub: 'Sua empresa pode estar faturando muito e lucrando pouco. Você sabe a diferença?',
+        opcoes: [
+          { letra: 'A', texto: 'Não sei exatamente quanto sobra. Conheço meu faturamento, mas não sei meu lucro real.', bpo: 5, gfe: 20 },
+          { letra: 'B', texto: 'Tenho uma estimativa, mas não tenho certeza se os números representam o resultado real da empresa.', bpo: 5, gfe: 18 },
+          { letra: 'C', texto: 'Sei quanto sobra, mas não faço análises frequentes sobre a lucratividade.', bpo: 5, gfe: 12 },
+          { letra: 'D', texto: 'Acompanho minha lucratividade e analiso os resultados periodicamente.', bpo: 5, gfe: 5 }
+        ]
+      },
+      {
+        id: 'q4',
+        num: '4',
+        categoria: 'PERGUNTA 4 — RELATÓRIOS E INDICADORES',
+        titulo: 'Com que frequência você analisa relatórios financeiros e indicadores para entender o desempenho da sua empresa?',
+        sub: 'Selecione apenas uma alternativa.',
+        opcoes: [
+          { letra: 'A', texto: 'Não tenho relatórios gerenciais e praticamente não acompanho indicadores.', bpo: 2, gfe: 20 },
+          { letra: 'B', texto: 'Tenho algumas informações financeiras, mas não sei como transformá-las em indicadores para avaliar o negócio.', bpo: 3, gfe: 18 },
+          { letra: 'C', texto: 'Recebo relatórios ou acompanho alguns indicadores, mas tenho dificuldade para interpretar os resultados.', bpo: 4, gfe: 14 },
+          { letra: 'D', texto: 'Analiso relatórios e indicadores regularmente para acompanhar o desempenho da empresa.', bpo: 5, gfe: 5 }
+        ]
+      },
+      {
+        id: 'q5',
+        num: '5',
+        categoria: 'PERGUNTA 5 — PLANEJAMENTO E TOMADA DE DECISÃO',
+        titulo: 'Quando precisa tomar uma decisão importante, como contratar, investir, reduzir custos ou expandir, como você avalia se a empresa pode assumir esse compromisso?',
+        sub: 'Selecione apenas uma alternativa.',
+        opcoes: [
+          { letra: 'A', texto: 'Decido principalmente pela disponibilidade de dinheiro na conta ou pela minha percepção.', bpo: 2, gfe: 20 },
+          { letra: 'B', texto: 'Analiso o saldo financeiro, mas não tenho projeções ou planejamento estruturado.', bpo: 3, gfe: 18 },
+          { letra: 'C', texto: 'Faço algumas projeções, mas gostaria de ter análises mais completas e confiáveis.', bpo: 4, gfe: 14 },
+          { letra: 'D', texto: 'Tenho planejamento financeiro, projeções e utilizo indicadores para orientar minhas decisões.', bpo: 5, gfe: 5 }
+        ]
+      },
+      {
+        id: 'q6',
+        num: '6',
+        categoria: 'PERGUNTA 6 — TEMPO, DELEGAÇÃO E DEDICAÇÃO AO FINANCEIRO',
+        titulo: 'Qual destas situações representa melhor o que você gostaria para o financeiro da sua empresa?',
+        sub: 'Selecione apenas uma alternativa.',
+        opcoes: [
+          { letra: 'A', texto: 'Muitas horas por semana são dedicadas às atividades financeiras. O financeiro acaba tomando tempo que deveria ser dedicado ao negócio.', bpo: 20, gfe: 2 },
+          { letra: 'B', texto: 'Dedico um tempo considerável, pois ainda existem muitas atividades operacionais e retrabalhos.', bpo: 16, gfe: 3 },
+          { letra: 'C', texto: 'As rotinas estão relativamente organizadas, mas ainda exigem bastante acompanhamento.', bpo: 10, gfe: 4 },
+          { letra: 'D', texto: 'Gostaria de não precisar me preocupar com o financeiro: quero apenas aprovar os pagamentos e receber as informações realmente importantes para administrar meu negócio.', bpo: 20, gfe: 12 },
+          { letra: 'E', texto: 'As atividades operacionais estão bem resolvidas e consigo dedicar meu tempo à gestão do negócio.', bpo: 3, gfe: 5 }
+        ]
+      },
+      {
+        id: 'urgencia',
+        num: '7',
+        categoria: 'URGÊNCIA DA CONTRATAÇÃO (COMPLEMENTAR)',
+        titulo: 'Quando você pretende melhorar a gestão financeira da sua empresa?',
+        sub: 'Registrado separadamente, sem alterar as pontuações de BPO e GFE.',
+        isUrgencia: true,
+        opcoes: [
+          { letra: 'A', texto: 'Imediatamente. Preciso resolver isso o quanto antes.', bpo: 0, gfe: 0 },
+          { letra: 'B', texto: 'Nos próximos 30 dias.', bpo: 0, gfe: 0 },
+          { letra: 'C', texto: 'Nos próximos 60 a 90 dias.', bpo: 0, gfe: 0 },
+          { letra: 'D', texto: 'Estou pesquisando possibilidades para o futuro.', bpo: 0, gfe: 0 }
+        ]
+      }
+    ];
 
-  <!-- CLÁUSULAS PRINCIPAIS -->
-  <div class="ct-card">
-    <div class="ct-card-hdr">
-      <div class="ct-card-num">4</div>
-      <div><h3>Cláusulas Principais</h3><p>Resumo das condições — texto completo no contrato gerado</p></div>
-    </div>
-    <div class="ct-card-body">
-      <div class="ct-clausula">
-        <h4>Vigência e Fidelidade</h4>
-        <p>Contrato por prazo indeterminado com fidelidade mínima de <strong>3 meses</strong>. Início em <span class="destaque" id="ct-cl-inicio">—</span>.</p>
-      </div>
-      <div class="ct-clausula">
-        <h4>Cancelamento</h4>
-        <p>Aviso prévio de <strong>30 dias</strong> por escrito. Sem multa após o período de fidelidade. Todos os arquivos entregues em até 10 dias úteis após o encerramento.</p>
-      </div>
-      <div class="ct-clausula">
-        <h4>Pagamento</h4>
-        <p>Mensalidade de <span class="destaque" id="ct-cl-valor">—</span>, faturada no 1º dia útil de cada mês, vencimento em 5 dias. Reajuste anual pelo IPCA.</p>
-      </div>
-      <div class="ct-clausula">
-        <h4>LGPD e Confidencialidade</h4>
-        <p>Dados tratados conforme a <strong>Lei 13.709/2018</strong>. Sigilo absoluto sobre informações financeiras. NDA incluso. Dados excluídos após 5 anos do encerramento.</p>
-      </div>
-      <div class="ct-clausula">
-        <h4>Responsabilidade</h4>
-        <p>A Contratada é responsável pela qualidade técnica dos serviços. Limitação de responsabilidade: até <strong>3 mensalidades</strong> em caso de danos comprovados.</p>
-      </div>
-    </div>
-  </div>
+    let passoAtual = 0;
+    const escolhas = {};
 
-  <!-- BOTÃO GERAR -->
-  <button class="btn-gerar-ct" id="btn-gerar-ct" onclick="gerarContrato()">
-    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-    Gerar Contrato Pré-Preenchido
-  </button>
+    function classificarGFE(ptsGFE) {
+      if (ptsGFE <= 29) return 'Baixa necessidade de GFE';
+      if (ptsGFE <= 52) return 'Necessidade moderada de GFE';
+      if (ptsGFE <= 70) return 'Alta necessidade de GFE';
+      return 'Necessidade muito alta de GFE';
+    }
 
-  <!-- CONTRATO GERADO (preview) -->
-  <div class="ct-preview" id="ct-preview">
-    <h1>CONTRATO DE PRESTAÇÃO DE SERVIÇOS</h1>
-    <h2>BPO FINANCEIRO</h2>
-    <div class="partes" id="ct-partes"></div>
-    <div id="ct-clausulas-html"></div>
-    <div class="assin" id="ct-assin"></div>
-    <div class="rodape">Documento gerado eletronicamente · Assinatura digital válida conforme legislação vigente · LGPD (Lei 13.709/2018)</div>
-  </div>
+    function classificarBPO(ptsBPO) {
+      if (ptsBPO >= 50) return 'Alta necessidade operacional de BPO';
+      if (ptsBPO >= 28) return 'Necessidade moderada de BPO';
+      return 'Baixa necessidade operacional de BPO';
+    }
 
-  <div class="ct-actions" id="ct-actions" style="display:none;">
-    <button class="btn-ct-print" onclick="window.print()">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      Imprimir / Salvar PDF
-    </button>
-    <button class="btn-ct-copy" onclick="copiarContrato()">
-      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      Copiar texto do contrato
-    </button>
-  </div>
+    function calcularResultado() {
+      let bpo = 0;
+      let gfe = 0;
 
-</div>
-</div><!-- /view3 -->
+      QUESTOES.forEach((q) => {
+        if (q.isUrgencia) return;
+        const letra = escolhas[q.id];
+        const op = q.opcoes.find((o) => o.letra === letra);
+        if (op) {
+          bpo += op.bpo;
+          gfe += op.gfe;
+        }
+      });
 
-<!-- SUCESSO -->
-<div class="sov" id="sov">
-  <div class="scard">
-    <div style="width:64px;height:64px;background:var(--green-l);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-    </div>
-    <h2>Proposta aceita!</h2>
-    <p>Clique nos botões abaixo para enviar a confirmação via WhatsApp. O WhatsApp abre com a mensagem pronta — é só enviar.</p>
-    <div class="sdetail" id="sdetail" style="margin-bottom:20px;"></div>
-    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
-      <a id="wpp-contador" href="#" target="_blank" rel="noopener"
-         style="display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;background:#16a34a;color:white;border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s;"
-         onmouseover="this.style.background='#15803d'" onmouseout="this.style.background='#16a34a'">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Notificar o contador
-      </a>
-      <a id="wpp-cliente" href="#" target="_blank" rel="noopener"
-         style="display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;background:white;color:#16a34a;border:2px solid #16a34a;border-radius:8px;font-family:'Source Sans 3',sans-serif;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:all .2s;"
-         onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='white'">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="#16a34a"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Enviar confirmação ao cliente
-      </a>
-    </div>
-    <p style="font-size:11px;color:var(--gray-m);text-align:center;margin-bottom:16px;">O WhatsApp abre com a mensagem pronta — é só enviar.</p>
-    <button class="btn-close" onclick="document.getElementById('sov').classList.remove('show'); goTo(3);">Fechar e ir para o Contrato</button>
-  </div>
-</div>
+      const gfeClass = classificarGFE(gfe);
+      const bpoClass = classificarBPO(bpo);
 
-<script>
-// ─── Estado global
-const S = {
-  logoSrc: '',
-  office: '', officeSub: '', officeEmail: '',
-  client: '', cargo: '', empresa: '', segmento: '', wpp: '', email: '',
-  tipo: '', regime: '', fat: '',
-  contas: 2, func: 0,
-  nfs: '', nfe: '', pgt: '', rec: '', cartao: '', sis: '', org: '',
-  dores: [], obs: '',
-  p1: 0, p2: 0, p3: 0,
-  selPlan: 0,
-  propNum: '',
-  propStatus: '',
-};
+      const diff = bpo - gfe;
+      const bpoRelevante = bpo >= 45;
+      const gfeRelevante = gfe >= 45;
 
-// ─── Multiplicadores
-const MREG  = {'Simples Nacional':1.0,'Lucro Presumido':1.2,'Lucro Real':1.5};
-const MTIPO = {'Prestação de Serviços':1.0,'Comércio':1.15,'Indústria':1.35,'Misto':1.25};
+      let predominancia = '';
+      let solucao = '';
+      let solucaoDesc = '';
 
-function getAdd(name) {
-  const el = document.querySelector(`[name="${name}"]:checked`);
-  return el ? parseInt(el.dataset.v || 0) : 0;
-}
-function getVal(name) {
-  const el = document.querySelector(`[name="${name}"]:checked`);
-  return el ? el.value : '';
-}
+      if ((bpoRelevante && gfeRelevante) || Math.abs(diff) <= 12) {
+        predominancia = 'BPO + GFE (Necessidade relevante nas duas frentes)';
+        solucao = 'BPO Financeiro + GFE';
+        solucaoDesc = 'A empresa precisa tanto organizar e executar as rotinas financeiras do dia a dia quanto estruturar indicadores, lucratividade e planejamento estratégico.';
+      } else if (diff > 12) {
+        predominancia = 'BPO predominante';
+        solucao = 'BPO Financeiro';
+        solucaoDesc = 'A prioridade é estruturar, executar e controlar as rotinas financeiras operacionais, eliminando gargalos e ganhando tempo.';
+      } else {
+        predominancia = 'GFE predominante';
+        solucao = 'Gestão Financeira Estratégica (GFE)';
+        solucaoDesc = 'A prioridade é acompanhar indicadores, apurar a lucratividade real, projetar cenários e apoiar decisões gerenciais.';
+      }
 
-function calcPrices() {
-  const mr  = MREG[S.regime]  || 1.0;
-  const mt  = MTIPO[S.tipo]   || 1.0;
-  const mul = mr * mt;
+      const urgOp = QUESTOES.find((q) => q.id === 'urgencia').opcoes.find((o) => o.letra === escolhas.urgencia);
+      const urgencia = urgOp ? `${urgOp.letra}) ${urgOp.texto}` : 'Não informada';
 
-  let add = 0;
-  add += getAdd('nfs');
-  add += getAdd('nfe');
-  add += getAdd('pgt');
-  add += getAdd('rec');
-  add += getAdd('cartao');
-  add += getAdd('sis');
-  add += getAdd('org');
-  const c = parseInt(document.getElementById('vol-contas').value) || 1;
-  if (c > 2) add += (c - 2) * 80;
+      return { bpo, gfe, gfeClass, bpoClass, predominancia, solucao, solucaoDesc, urgencia };
+    }
 
-  const ceil50 = v => Math.ceil(v / 50) * 50;
-  S.p1 = ceil50((750  + add) * mul);
-  S.p2 = ceil50((1150 + add) * mul);
-  S.p3 = ceil50((1700 + add) * mul);
-}
+    function renderPergunta() {
+      const q = QUESTOES[passoAtual];
+      const total = QUESTOES.length;
+      const pct = Math.round(((passoAtual + 1) / total) * 100);
 
-function fmt(v) { return 'R$ ' + v.toLocaleString('pt-BR'); }
+      document.getElementById('top-fill').style.width = `${pct}%`;
+      document.getElementById('top-step-txt').textContent = `Pergunta ${passoAtual + 1} de ${total}`;
+      document.getElementById('q-step-num').textContent = q.num;
+      document.getElementById('q-hdr-title').textContent = q.categoria;
+      document.getElementById('q-hdr-sub').textContent = q.isUrgencia
+        ? 'Urgência registrada separadamente (0 pts BPO / 0 pts GFE)'
+        : 'Selecione apenas uma alternativa';
 
-// ─── Classificação do Lead (> 15: Cliente Quente | 6 a 15: Cliente Mediano | < 6: Cliente Frio)
-function classificarLead() {
-  let pontos = 0;
+      document.getElementById('q-category').textContent = q.categoria;
+      document.getElementById('q-title').textContent = q.titulo;
+      document.getElementById('q-sub').textContent = q.sub;
+      document.getElementById('err-msg').textContent = '';
 
-  const temContato = Boolean(
-    (S.wpp && S.wpp.trim().length >= 8) ||
-    (S.email && S.email.includes('@'))
-  );
+      const optList = document.getElementById('opt-list');
+      optList.innerHTML = '';
 
-  // 1. Faixa de faturamento (até 8 pontos)
-  if (S.fat === 'Acima de R$ 300 mil') pontos += 8;
-  else if (S.fat === 'R$ 100 a 300 mil') pontos += 6;
-  else if (S.fat === 'R$ 30 a 100 mil') pontos += 4;
-  else if (S.fat === 'Até R$ 30 mil') pontos += 2;
+      q.opcoes.forEach((op) => {
+        const marcada = escolhas[q.id] === op.letra;
+        const card = document.createElement('div');
+        card.className = `opt-card${marcada ? ' selected' : ''}`;
+        card.onclick = () => {
+          escolhas[q.id] = op.letra;
+          renderPergunta();
+        };
+        card.innerHTML = `
+          <div class="opt-circle"></div>
+          <div class="opt-text"><span class="opt-letter">${op.letra})</span>${op.texto}</div>
+        `;
+        optList.appendChild(card);
+      });
 
-  // 2. Dores financeiras marcadas (2 pontos por dor, até 6 pontos)
-  pontos += Math.min(S.dores.length * 2, 6);
+      document.getElementById('btn-back').disabled = passoAtual === 0;
+      document.getElementById('btn-next').textContent = passoAtual === total - 1
+        ? 'Finalizar diagnóstico ✓'
+        : 'Próxima pergunta →';
+    }
 
-  // 3. Dados de identificação e contacto (até 5 pontos)
-  if (S.client && S.client !== '[Cliente]') pontos += 1;
-  if (S.empresa && S.empresa !== '[Empresa]') pontos += 1;
-  if (temContato) pontos += 3;
+    function voltar() {
+      if (passoAtual > 0) {
+        passoAtual -= 1;
+        renderPergunta();
+      }
+    }
 
-  // 4. Regime tributário e contas (até 5 pontos)
-  if (S.regime === 'Lucro Real') pontos += 3;
-  else if (S.regime === 'Lucro Presumido') pontos += 2;
-  else if (S.regime === 'Simples Nacional') pontos += 1;
+    function avancar() {
+      const q = QUESTOES[passoAtual];
+      if (!escolhas[q.id]) {
+        document.getElementById('err-msg').textContent = 'Selecione uma alternativa para continuar.';
+        return;
+      }
 
-  if (S.contas >= 3) pontos += 2;
-  else if (S.contas >= 2) pontos += 1;
+      if (passoAtual < QUESTOES.length - 1) {
+        passoAtual += 1;
+        renderPergunta();
+      } else {
+        mostrarResultado();
+      }
+    }
 
-  if (pontos > 15 && temContato) {
-    return { nivel: 'Cliente Quente', pontos };
-  }
-  if (pontos >= 6) {
-    return { nivel: 'Cliente Mediano', pontos };
-  }
-  return { nivel: 'Cliente Frio', pontos };
-}
+async function mostrarResultado() {
+  const res = calcularResultado();
 
-// ─── Dispara todas as informações da avaliação para o index.html enviar por e-mail
-function enviarAvaliacaoParaEmpresa() {
-  const lead = classificarLead();
+  document.getElementById('lead-card').style.display = 'none';
+  document.getElementById('question-card').style.display = 'none';
+  document.getElementById('result-panel').classList.add('show');
 
-  const dadosCompletos = {
-    Classificacao_Lead: `${lead.nivel} (${lead.pontos} pontos)`,
-    Responsavel: S.client,
-    Cargo: S.cargo || 'Não informado',
-    Empresa: S.empresa,
-    Segmento: S.segmento || 'Não informado',
-    WhatsApp_Cliente: S.wpp || 'Não informado',
-    Email_Cliente: S.email || 'Não informado',
-    Tipo_Empresa: S.tipo || 'Não informado',
-    Regime_Tributario: S.regime || 'Não informado',
-    Faturamento_Mensal: S.fat || 'Não informado',
-    Contas_Bancarias: S.contas,
-    Funcionarios_Folha: S.func,
-    NFs_Saida_Mes: S.nfs || 'Não informado',
-    NFs_Entrada_Mes: S.nfe || 'Não informado',
-    Pagamentos_Mes: S.pgt || 'Não informado',
-    Recebimentos_Mes: S.rec || 'Não informado',
-    Recebe_Cartao: S.cartao || 'Não informado',
-    Sistema_Atual: S.sis || 'Não informado',
-    Organizacao_Atual: S.org || 'Não informado',
-    Principais_Dores: S.dores.length ? S.dores.join(', ') : 'Nenhuma marcada',
-    Observacoes: S.obs || 'Sem observações',
-    Planos_Simulados: `Essencial: ${fmt(S.p1)} | Estruturado: ${fmt(S.p2)} | Estratégico: ${fmt(S.p3)}`,
-    _subject: `[${lead.nivel.toUpperCase()}] Avaliação BPO - ${S.empresa}`,
-    _template: 'table',
-    _captcha: 'false'
-  };
+  document.getElementById('out-solucao').textContent = res.solucao;
+  document.getElementById('out-solucao-desc').textContent = res.solucaoDesc;
+  document.getElementById('out-bpo-pts').textContent = `${res.bpo} / ${MAX_BPO} pts`;
+  document.getElementById('out-bpo-desc').textContent = res.bpoClass;
+  document.getElementById('out-gfe-pts').textContent = `${res.gfe} / ${MAX_GFE} pts`;
+  document.getElementById('out-gfe-class').textContent = res.gfeClass;
+  document.getElementById('out-predominancia').textContent = res.predominancia;
+  document.getElementById('out-urgencia').textContent = res.urgencia;
 
-  if (window.parent && window.parent !== window) {
-    window.parent.postMessage({
-      tipo: 'AVALIACAO_BPO_ENVIADA',
-      dados: dadosCompletos
-    }, '*');
-  } else {
-    fetch('https://formsubmit.co/ajax/contato@tcbpoegestao.com', {
+  const logEl = document.getElementById('out-log');
+  logEl.innerHTML = '';
+
+  const linhasRespostas = [];
+
+  QUESTOES.forEach((q) => {
+    const op = q.opcoes.find((o) => o.letra === escolhas[q.id]);
+    const respostaFmt = op ? `${op.letra}) ${op.texto}` : 'Não respondida';
+    const detalhePts = q.isUrgencia
+      ? 'Urgência comercial (não pontua BPO/GFE)'
+      : `BPO: ${op ? op.bpo : 0} pts | GFE: ${op ? op.gfe : 0} pts`;
+
+    linhasRespostas.push(
+      `• ${q.categoria}\n` +
+      `  Resposta: ${respostaFmt}\n` +
+      `  [${detalhePts}]\n`
+    );
+
+    const item = document.createElement('div');
+    item.className = 'log-item';
+    item.innerHTML = `
+      <div class="li-q">${q.categoria}</div>
+      <div class="li-a">${respostaFmt}</div>
+      <div class="li-p">${detalhePts}</div>
+    `;
+    logEl.appendChild(item);
+  });
+
+  const nomeCli = document.getElementById('cli-nome').value.trim() || 'Não informado';
+  const empCli = document.getElementById('cli-empresa').value.trim() || 'Não informada';
+  const wppCli = document.getElementById('cli-wpp').value.trim() || 'Não informado';
+  const emailCli = document.getElementById('cli-email').value.trim() || 'Não informado';
+
+  const resumoUnico = [
+    'T&C BPO & GESTÃO FINANCEIRA — RESUMO DO DIAGNÓSTICO',
+    '════════════════════════════════════════',
+    '',
+    `Solução Recomendada: ${res.solucao}`,
+    '',
+    `Direcionamento: ${res.solucaoDesc}`,
+    '',
+    `Predominância: ${res.predominancia}`,
+    '',
+    `Pontuação BPO: ${res.bpo} / ${MAX_BPO} pts (${res.bpoClass})`,
+    '',
+    `Pontuação GFE: ${res.gfe} / ${MAX_GFE} pts (${res.gfeClass})`,
+    '',
+    `Urgência: ${res.urgencia}`,
+    '',
+    '',
+    'DADOS DO CONTATO',
+    '════════════════════════════════════════',
+    '',
+    `Nome: ${nomeCli}`,
+    '',
+    `Empresa: ${empCli}`,
+    '',
+    `WhatsApp: ${wppCli}`,
+    '',
+    `E-mail: ${emailCli}`,
+    '',
+    '',
+    'RESPOSTAS DETALHADAS',
+    '════════════════════════════════════════',
+    '',
+    ...linhasRespostas
+  ].join('\n');
+
+  const statusEl = document.getElementById('out-status');
+  statusEl.style.background = '#fef9c3';
+  statusEl.style.color = '#854d0e';
+  statusEl.textContent = 'Enviando resumo para contato@tcbpoegestao.com...';
+
+  try {
+    const resp = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
-      body: JSON.stringify(dadosCompletos)
-    }).catch(err => console.error('Erro ao enviar avaliação:', err));
-  }
-}
+      body: JSON.stringify({
+        access_key: '1875b739-fa1e-487e-a0df-0450b0b61ab7',
+        subject: `[Diagnóstico T&C] ${res.solucao} — ${empCli}`,
+        from_name: 'T&C BPO & Gestão Financeira',
+        name: nomeCli,
+        email: emailCli !== 'Não informado' ? emailCli : 'contato@tcbpoegestao.com',
+        message: resumoUnico
+      })
+    });
 
-// ─── Navegação
-function goTo(n) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('view' + n).classList.add('active');
-  const tab = document.getElementById('tab' + n);
-  if (tab) { tab.classList.add('active'); tab.style.opacity='1'; tab.style.pointerEvents='auto'; }
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}
+    const data = await resp.json();
 
-// ─── Logo
-function loadLogo(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    S.logoSrc = e.target.result;
-    const prev = document.getElementById('logoPreview');
-    prev.src = S.logoSrc; prev.style.display = 'block';
-    document.getElementById('logoPlaceholderText').style.display = 'none';
-  };
-  reader.readAsDataURL(file);
-}
-
-// ─── Gerar proposta
-function gerarProposta() {
-  S.office    = document.getElementById('of-nome').value.trim() || 'T&C BPO & Gestão Financeira';
-  S.officeSub = document.getElementById('of-sub').value.trim()  || 'BPO Financeiro · Gestão Empresarial';
-  S.officeEmail = document.getElementById('of-email').value.trim() || 'contato@tcbpoegestao.com';
-  S.officeWpp   = (document.getElementById('of-wpp').value.trim() || '').replace(/\D/g,'');
-  S.client    = document.getElementById('cl-nome').value.trim()    || '[Cliente]';
-  S.cargo     = document.getElementById('cl-cargo').value.trim();
-  S.empresa   = document.getElementById('cl-empresa').value.trim() || '[Empresa]';
-  S.segmento  = document.getElementById('cl-segmento').value.trim();
-  S.wpp       = document.getElementById('cl-wpp').value.trim();
-  S.email     = document.getElementById('cl-email').value.trim();
-  S.tipo      = getVal('tipo');
-  S.regime    = getVal('regime');
-  S.fat       = getVal('fat');
-  S.contas    = parseInt(document.getElementById('vol-contas').value) || 1;
-  S.func      = parseInt(document.getElementById('vol-func').value) || 0;
-  S.nfs       = getVal('nfs');
-  S.nfe       = getVal('nfe');
-  S.pgt       = getVal('pgt');
-  S.rec       = getVal('rec');
-  S.cartao    = getVal('cartao');
-  S.sis       = getVal('sis');
-  S.org       = getVal('org');
-  S.obs       = document.getElementById('cl-obs').value.trim();
-  S.dores     = [...document.querySelectorAll('[name="dor"]:checked')].map(e => e.value);
-
-  if (!S.empresa || S.empresa === '[Empresa]') {
-    alert('Por favor, informe o nome da empresa.'); return;
-  }
-
-  calcPrices();
-  enviarAvaliacaoParaEmpresa();
-  renderProposta();
-  document.getElementById('tab1').classList.add('done');
-  goTo(2);
-}
-
-function renderProposta() {
-  const now = new Date();
-  const opts = { day:'2-digit', month:'long', year:'numeric' };
-  const dl = new Date(now); dl.setDate(dl.getDate() + 5);
-  const dlStr = dl.toLocaleDateString('pt-BR', { day:'2-digit', month:'long' });
-
-  const pLogo = document.getElementById('p-logo');
-  const pLogoPh = document.getElementById('p-logo-ph');
-  if (S.logoSrc) {
-    pLogo.src = S.logoSrc; pLogo.style.display = 'block'; pLogoPh.style.display = 'none';
-  } else {
-    pLogo.style.display = 'none'; pLogoPh.style.display = 'block';
-  }
-
-  setText('p-office',      S.office);
-  setText('p-office-sub',  S.officeSub);
-  setText('p-client',      S.client);
-  setText('p-company',     S.empresa);
-  setText('p-company-2',   S.empresa);
-  setText('p-company-3',   S.empresa);
-  setText('p-footer-office', S.office + ' · BPO Financeiro');
-  setText('p-date',        now.toLocaleDateString('pt-BR', opts));
-  setText('p-footer-date', now.toLocaleDateString('pt-BR', opts));
-  setText('p-deadline',    dlStr);
-  setText('p-deadline2',   dlStr);
-
-  const mm   = String(now.getMonth()+1).padStart(2,'0');
-  const aaaa = now.getFullYear();
-  const chave = `bpo_seq_${aaaa}_${mm}`;
-  let seq = 1;
-  try {
-    const salvo = localStorage.getItem(chave);
-    if (salvo) seq = parseInt(salvo) + 1;
-    localStorage.setItem(chave, seq);
-  } catch(e) {}
-  S.propNum = String(seq).padStart(3,'0') + '/' + mm + '/' + aaaa;
-  setText('p-num', S.propNum);
-
-  if (S.officeEmail) document.getElementById('acc-email-co').value = S.officeEmail;
-  if (S.client)      document.getElementById('acc-nome').value    = S.client;
-  if (S.cargo)       document.getElementById('acc-cargo2').value  = S.cargo;
-  if (S.email)       document.getElementById('acc-email-cl').value = S.email;
-  if (S.wpp)         document.getElementById('acc-wpp').value     = S.wpp;
-
-  setText('pp1', fmt(S.p1));
-  setText('pp2', fmt(S.p2));
-  setText('pp3', fmt(S.p3));
-  const fmtS = v => fmt(v)+'/mês';
-  setText('cmp1', fmtS(S.p1)); setText('cmp1b', fmt(S.p1));
-  setText('cmp2', fmtS(S.p2)); setText('cmp2b', fmt(S.p2));
-  setText('cmp3', fmtS(S.p3)); setText('cmp3b', fmt(S.p3));
-
-  const diags = [
-    ['Tipo de empresa',       S.tipo    || '—'],
-    ['Regime tributário',     S.regime  || '—'],
-    ['Faturamento estimado',  S.fat     || '—'],
-    ['Contas bancárias',      S.contas  + ' conta(s)'],
-    ['NFs emitidas/mês',      S.nfs     || '—'],
-    ['Pagamentos/mês',        S.pgt     || '—'],
-    ['Recebimentos/mês',      S.rec     || '—'],
-    ['Recebe por cartão',     S.cartao  || '—'],
-    ['Sistema financeiro',    S.sis     || '—'],
-    ['Organização atual',     S.org     || '—'],
-  ];
-  document.getElementById('p-diag').innerHTML = diags.map(([k,v]) =>
-    `<div class="diag-card"><div class="dk">${k}</div><div class="dv">${v}</div></div>`
-  ).join('');
-
-  startCountdown(dl);
-  renderEntregasRegime();
-
-  const pr = document.getElementById('painel-registro');
-  if (pr) pr.style.display = 'block';
-  setText('reg-num',    S.propNum);
-  setText('reg-empresa', S.empresa || S.client);
-  setText('reg-plano',  '—');
-  setText('reg-valor',  '—');
-}
-
-function setText(id, val) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = val;
-}
-
-// ─── Countdown
-function startCountdown(target) {
-  const el = document.getElementById('timer');
-  const tick = () => {
-    const d = target - new Date();
-    if (d <= 0) { el.textContent = 'Expirado'; return; }
-    const dd = Math.floor(d/86400000);
-    const hh = Math.floor((d%86400000)/3600000);
-    const mm = Math.floor((d%3600000)/60000);
-    el.textContent = `${dd}d ${String(hh).padStart(2,'0')}h ${String(mm).padStart(2,'0')}min`;
-  };
-  tick(); setInterval(tick, 60000);
-}
-
-// ─── Selecionar plano
-const pNames = ['','Essencial','Estruturado','Estratégico'];
-function selPlan(n) {
-  S.selPlan = n;
-  [1,2,3].forEach(i => document.getElementById('pc'+i).classList.remove('sel'));
-  document.getElementById('pc'+n).classList.add('sel');
-  setText('sp-name',  'Plano ' + pNames[n]);
-  setText('sp-price', fmt(S['p'+n]));
-  setText('reg-plano', 'Plano ' + pNames[n]);
-  setText('reg-valor', fmt(S['p'+n]) + '/mês');
-  document.querySelector('.accept').scrollIntoView({behavior:'smooth', block:'start'});
-}
-
-// ─── Aceite
-function aceitar() {
-  if (!S.selPlan) { alert('Por favor, selecione um dos planos acima.'); document.querySelector('.plans-grid').scrollIntoView({behavior:'smooth'}); return; }
-  const nome   = document.getElementById('acc-nome').value.trim();
-  const wppCl  = document.getElementById('acc-wpp').value.trim().replace(/\D/g,'');
-  const emailCl= document.getElementById('acc-email-cl').value.trim();
-  const terms  = document.getElementById('terms').checked;
-  if (!nome)   { alert('Informe o nome completo.'); return; }
-  if (!terms)  { alert('Aceite os termos da proposta.'); return; }
-
-  const plano  = pNames[S.selPlan];
-  const valor  = fmt(S['p'+S.selPlan]);
-  const inicio = document.getElementById('acc-inicio').value || 'A combinar';
-  const agora  = new Date().toLocaleString('pt-BR');
-  const office = S.office || 'T&C BPO & Gestão Financeira';
-
-  const msgContador = [
-    '✅ *ACEITE DE PROPOSTA BPO FINANCEIRO*',
-    '',
-    `Olá! Segue confirmação de aceite da proposta:`,
-    '',
-    `👤 *Cliente:* ${nome}`,
-    `🏢 *Empresa:* ${S.empresa || '—'}`,
-    `📋 *Plano escolhido:* ${plano}`,
-    `💰 *Valor mensal:* ${valor}`,
-    `📅 *Início:* ${inicio}`,
-    `📧 *E-mail:* ${emailCl || '—'}`,
-    `📱 *WhatsApp:* ${wppCl ? '+'+wppCl : '—'}`,
-    '',
-    `🕐 *Data/hora do aceite:* ${agora}`,
-    '',
-    `O cliente leu e aceitou os termos da proposta. Aguarda contato para início do onboarding.`,
-  ].join('\n');
-
-  const msgCliente = [
-    `✅ *Olá, ${nome.split(' ')[0]}!*`,
-    '',
-    `Sua adesão ao *BPO Financeiro* foi confirmada com sucesso!`,
-    '',
-    `📋 *Plano contratado:* ${plano}`,
-    `💰 *Mensalidade:* ${valor}`,
-    `📅 *Início previsto:* ${inicio}`,
-    '',
-    `Nossa equipe da *${office}* entrará em contato em até *24 horas* para agendar o onboarding e explicar os próximos passos.`,
-    '',
-    `Qualquer dúvida, é só chamar aqui. Seja bem-vindo(a)! 🎉`,
-  ].join('\n');
-
-  const numContador = S.officeWpp || '';
-  const numCliente  = wppCl || '';
-
-  const urlContador = numContador
-    ? `https://wa.me/${numContador}?text=${encodeURIComponent(msgContador)}`
-    : `https://wa.me/?text=${encodeURIComponent(msgContador)}`;
-
-  const urlCliente = numCliente
-    ? `https://wa.me/${numCliente}?text=${encodeURIComponent(msgCliente)}`
-    : `https://wa.me/?text=${encodeURIComponent(msgCliente)}`;
-
-  document.getElementById('wpp-contador').href = urlContador;
-  document.getElementById('wpp-cliente').href  = urlCliente;
-
-  if (!numContador) {
-    document.getElementById('wpp-contador').title = '⚠️ Número do contador não informado — o WhatsApp abrirá sem destinatário';
-  }
-
-  document.getElementById('sdetail').innerHTML =
-    `<strong>${nome}</strong> · ${S.empresa || '—'}<br>` +
-    `Plano <strong>${plano}</strong> · <strong>${valor}/mês</strong><br>` +
-    `Início: ${inicio} · Aceito em: ${agora}`;
-
-  document.getElementById('sov').classList.add('show');
-
-  S.aceiteNome   = nome;
-  S.aceiteEmail  = emailCl;
-  S.aceiteInicio = inicio;
-  S.aceiteAgora  = agora;
-  preencherContrato();
-}
-
-// ── Preencher contrato
-function preencherContrato() {
-  const set = (id, val) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = val || '—';
-    if (el.classList.contains('ct-val')) {
-      el.classList.toggle('preenchido', !!val && val !== '—');
-      el.classList.toggle('vazio', !val || val === '—');
+    if (resp.ok && data.success) {
+      statusEl.style.background = '#dcfce7';
+      statusEl.style.color = '#166534';
+      statusEl.textContent = '✓ Resumo enviado com sucesso para contato@tcbpoegestao.com.';
+    } else {
+      throw new Error(data.message || `Falha HTTP ${resp.status}`);
     }
-  };
-  set('ct-cliente-nome',  S.empresa || S.aceiteNome);
-  set('ct-cliente-email', S.aceiteEmail);
-  set('ct-cliente-wpp',   S.wpp);
-  set('ct-office-nome',   S.office);
-  set('ct-plano',         'Plano ' + (pNames[S.selPlan]||'—'));
-  set('ct-valor',         fmt(S['p'+S.selPlan]||0) + '/mês');
-  set('ct-inicio',        S.aceiteInicio || '—');
-  set('ct-regime',        S.regime || '—');
-  set('ct-contas',        S.contas ? S.contas + ' conta(s)' : '—');
-  set('ct-cl-inicio',     S.aceiteInicio || '—');
-  set('ct-cl-valor',      fmt(S['p'+S.selPlan]||0) + '/mês');
-  set('ct-hero-sub',      `Contrato para ${S.empresa || S.aceiteNome} — Plano ${pNames[S.selPlan]||'—'}`);
-  document.getElementById('ct-badge').classList.add('show');
-  preencherSLA();
-  const tab3 = document.getElementById('tab3');
-  if (tab3) { tab3.style.opacity='1'; tab3.style.pointerEvents='auto'; tab3.classList.add('done'); }
-}
-
-// ── SLA por plano
-function preencherSLA() {
-  const slas = {
-    1: [
-      ['Contas a Pagar/Receber','Diário','Dias úteis'],
-      ['Conciliação Bancária','Até dia 8','Mês anterior'],
-      ['Relatório Gerencial','Até dia 15','Trimestral'],
-      ['Retorno a dúvidas','Até 24h','Via e-mail ou WhatsApp'],
-      ['Onboarding','5 dias úteis','A partir da assinatura'],
-    ],
-    2: [
-      ['Contas a Pagar/Receber','Diário','Dias úteis'],
-      ['Conciliação Bancária','Até dia 8','Mês anterior — todas as contas'],
-      ['Fluxo de Caixa','Toda sexta-feira','Projeção semanal até 18h'],
-      ['Relatório Gerencial / DRE','Até dia 10','Mensal com análise'],
-      ['Retorno a dúvidas','Até 4h','WhatsApp em horário comercial'],
-      ['Onboarding','5 dias úteis','A partir da assinatura'],
-    ],
-    3: [
-      ['Contas a Pagar/Receber','Diário','Dias úteis + alertas automáticos'],
-      ['Conciliação Bancária','Semanal','Todas as contas'],
-      ['Fluxo de Caixa','Diário','Até 9h de cada dia útil'],
-      ['Relatório Gerencial / DRE','Até dia 10','Mensal + reunião de resultados'],
-      ['Controle de custos e receitas','Mensal analítico','Centro de resultado + variações'],
-      ['Retorno a dúvidas','Até 2h','WhatsApp prioritário'],
-      ['Onboarding','5 dias úteis','A partir da assinatura'],
-    ],
-  };
-  const plan = S.selPlan || 2;
-  const rows = slas[plan] || slas[2];
-  const tbody = document.getElementById('ct-sla-body');
-  if (!tbody) return;
-  tbody.innerHTML = rows.map(([s,p,o]) =>
-    `<tr><td><strong>${s}</strong></td><td>${p}</td><td style="color:var(--gray-m)">${o}</td></tr>`
-  ).join('');
-}
-
-// ── Gerar preview do contrato
-function gerarContrato() {
-  const cli_cnpj = document.getElementById('ct-cliente-cnpj').value.trim();
-  const cli_end  = document.getElementById('ct-cliente-end').value.trim();
-  const off_cnpj = document.getElementById('ct-office-cnpj').value.trim();
-  const off_end  = document.getElementById('ct-office-end').value.trim();
-  const off_resp = document.getElementById('ct-office-resp').value.trim();
-  const foro     = document.getElementById('ct-foro').value.trim();
-
-  if (!cli_cnpj) { alert('Informe o CNPJ do cliente.'); return; }
-  if (!cli_end)  { alert('Informe o endereço do cliente.'); return; }
-  if (!off_cnpj) { alert('Informe o CNPJ do escritório.'); return; }
-  if (!off_end)  { alert('Informe o endereço do escritório.'); return; }
-  if (!off_resp) { alert('Informe o nome do responsável pelo escritório.'); return; }
-  if (!foro)     { alert('Informe a cidade do foro.'); return; }
-
-  const nome_cl  = S.empresa || S.aceiteNome || '—';
-  const email_cl = S.aceiteEmail || '—';
-  const wpp_cl   = S.wpp || '—';
-  const plano    = 'Plano ' + (pNames[S.selPlan]||'—');
-  const valor    = fmt(S['p'+S.selPlan]||0);
-  const inicio   = S.aceiteInicio || '—';
-  const regime   = S.regime || '—';
-  const contas   = S.contas ? S.contas + ' conta(s)' : '—';
-
-  document.getElementById('ct-partes').innerHTML = `
-    <div class="parte">
-      <h5>Contratante</h5>
-      <p><strong>${nome_cl}</strong><br>CNPJ: ${cli_cnpj}<br>${cli_end}<br>E-mail: ${email_cl}<br>Tel: ${wpp_cl}</p>
-    </div>
-    <div class="parte">
-      <h5>Contratada</h5>
-      <p><strong>${S.office}</strong><br>CNPJ: ${off_cnpj}<br>${off_end}<br>Resp.: ${off_resp}</p>
-    </div>`;
-
-  document.getElementById('ct-clausulas-html').innerHTML = `
-    <div class="cla"><h4>Cláusula 1ª — Objeto</h4><p>O presente contrato tem por objeto a prestação de serviços de BPO Financeiro pela Contratada à Contratante, compreendendo exclusivamente a gestão financeira operacional (contas a pagar e receber, conciliação bancária, fluxo de caixa, relatórios gerenciais e controles financeiros) conforme o <strong>${plano}</strong>, para empresa enquadrada no regime tributário <strong>${regime}</strong>, nos termos do Anexo I. <strong>Não estão incluídos neste contrato</strong> serviços de natureza contábil, fiscal ou tributária, tais como escrituração contábil, declarações fiscais ou apuração de impostos.</p></div>
-    <div class="cla"><h4>Cláusula 2ª — Vigência e Início</h4><p>O contrato entra em vigor na data de assinatura com duração indeterminada e fidelidade mínima de <strong>3 meses</strong>. Início do serviço: <strong>${inicio}</strong>. O onboarding será realizado em até 5 dias úteis após a assinatura.</p></div>
-    <div class="cla"><h4>Cláusula 3ª — Valor e Pagamento</h4><p>O valor mensal dos serviços é de <strong>${valor}/mês</strong>. Faturamento no 1º dia útil de cada mês, vencimento em 5 dias. Reajuste anual pelo IPCA. Multa de 2% + juros de 1%/mês sobre valores em atraso.</p></div>
-    <div class="cla"><h4>Cláusula 4ª — Rescisão</h4><p>Qualquer das partes poderá rescindir mediante aviso prévio de <strong>30 dias</strong> por escrito. Rescisão antes do período de fidelidade implica multa equivalente aos meses restantes. A Contratada entregará todos os arquivos em até 10 dias úteis após o encerramento.</p></div>
-    <div class="cla"><h4>Cláusula 5ª — Nível de Serviço (SLA)</h4><p>A Contratada compromete-se a cumprir os prazos definidos no Anexo II para o <strong>${plano}</strong>. O descumprimento reiterado (3+ ocorrências/mês) confere à Contratante o direito de rescisão sem ônus.</p></div>
-    <div class="cla"><h4>Cláusula 6ª — LGPD e Confidencialidade</h4><p>As partes comprometem-se a cumprir integralmente a <strong>Lei 13.709/2018 (LGPD)</strong>. A Contratada atua como Operadora de dados. Sigilo absoluto sobre informações financeiras. NDA incluso. Dados excluídos após 5 anos do encerramento.</p></div>
-    <div class="cla"><h4>Cláusula 7ª — Disposições Gerais</h4><p>Fica eleito o Foro da Comarca de <strong>${foro}</strong> para dirimir quaisquer controvérsias. O contrato poderá ser assinado eletronicamente (DocuSign, ClickSign, D4Sign) com plena validade jurídica.</p></div>
-    <div class="cla"><h4>Anexo I — Plano Contratado</h4><p>Plano: <strong>${plano}</strong> · Regime: ${regime} · Contas: ${contas} · Valor: <strong>${valor}/mês</strong> · Início: ${inicio}</p></div>`;
-
-  document.getElementById('ct-assin').innerHTML = `
-    <div class="assin-blk">
-      <div class="assin-line"><strong>${nome_cl}</strong><br>CNPJ: ${cli_cnpj}<br><em>Contratante</em></div>
-    </div>
-    <div class="assin-blk">
-      <div class="assin-line"><strong>${S.office}</strong><br>CNPJ: ${off_cnpj}<br><em>Contratada — ${off_resp}</em></div>
-    </div>`;
-
-  document.getElementById('ct-preview').classList.add('show');
-  document.getElementById('ct-actions').style.display = 'flex';
-  document.getElementById('ct-preview').scrollIntoView({behavior:'smooth', block:'start'});
-  document.getElementById('btn-gerar-ct').textContent = '✓ Contrato gerado — role para baixo para ver';
-}
-
-// ── Copiar texto do contrato
-function copiarContrato() {
-  const el = document.getElementById('ct-preview');
-  if (!el) return;
-  const texto = el.innerText;
-  navigator.clipboard.writeText(texto).then(() => {
-    alert('✅ Texto do contrato copiado! Cole no Word para editar ou assinar.');
-  }).catch(() => {
-    prompt('Copie o texto abaixo:', el.innerText);
-  });
-}
-
-// ── Salvar PDF com nome padronizado
-function salvarPDF(status) {
-  S.propStatus = status;
-  const num    = S.propNum.replace(/\//g, '-');
-  const emp    = (S.empresa || S.client || 'Cliente')
-                   .replace(/[^a-zA-Z0-9À-ÿ\s]/g, '')
-                   .trim().replace(/\s+/g, '_')
-                   .substring(0, 30);
-  const plano  = pNames[S.selPlan] || 'SemPlano';
-  const st     = status === 'aceita' ? 'ACEITA' : 'NAO_ACEITA';
-  const pasta  = status === 'aceita' ? 'Propostas Aceitas' : 'Propostas Não Aceitas';
-  const nome   = `Proposta_${num}_${emp}_${plano}_${st}.pdf`;
-
-  const box = document.getElementById('nome-arquivo-box');
-  if (box) {
-    box.style.display = 'block';
-    document.getElementById('nome-arquivo-sugerido').textContent = nome;
-    document.getElementById('pasta-sugerida').textContent = pasta;
-    box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  } catch (err) {
+    console.error('Erro ao enviar resumo:', err);
+    statusEl.style.background = '#fee2e2';
+    statusEl.style.color = '#991b1b';
+    statusEl.textContent = `Erro ao enviar e-mail: ${err.message || 'falha no envio'}`;
   }
 
-  try { navigator.clipboard.writeText(nome); } catch(e) {}
-  setTimeout(() => window.print(), 1200);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ── Configuração de serviços por regime
-const REGIME_CONFIG = {
-  'Simples Nacional': {
-    classe: 'simples',
-    label: 'Simples Nacional',
-    cor_hdr: '#166534',
-    bg_hdr: '#dcfce7',
-    subtitulo: 'Complexidade financeira padrão — volume menor, controles simplificados',
-    multiplicador: '1,0×',
-    servicos: [
-      {nome:'Contas a Pagar / Receber',      status:'incluido',     detalhe:'Lançamento, baixa e relatório aging mensal'},
-      {nome:'Conciliação Bancária',           status:'incluido',     detalhe:'Mensal — volume de transações menor'},
-      {nome:'Fluxo de Caixa',                 status:'incluido',     detalhe:'Semanal a partir do Plano Estruturado'},
-      {nome:'DRE Gerencial',                  status:'incluido',     detalhe:'Trimestral — visão de gestão, não fiscal'},
-      {nome:'Controle de Inadimplência',      status:'incluido',     detalhe:'Monitoramento de recebíveis em aberto'},
-      {nome:'Relatório de Performance',       status:'incluido',     detalhe:'Resumo mensal de indicadores financeiros'},
-      {nome:'Reunião de Resultados',          status:'incluido',     detalhe:'Plano Estratégico — análise do período'},
-      {nome:'Projeção Financeira',            status:'nao-incluso',  detalhe:'Disponível no Plano Estratégico'},
-      {nome:'Análise de Custos Detalhada',    status:'nao-incluso',  detalhe:'Disponível no Plano Estratégico'},
-    ]
-  },
-  'Lucro Presumido': {
-    classe: 'presumido',
-    label: 'Lucro Presumido',
-    cor_hdr: '#1a4a8c',
-    bg_hdr: '#dbeafe',
-    subtitulo: 'Complexidade financeira intermediária — maior volume, mais controles operacionais',
-    multiplicador: '1,2×',
-    servicos: [
-      {nome:'Contas a Pagar / Receber',      status:'incluido',     detalhe:'Lançamento, baixa, aging e alertas de vencimento'},
-      {nome:'Conciliação Bancária',           status:'incluido',     detalhe:'Mensal — volume de transações intermediário'},
-      {nome:'Fluxo de Caixa Semanal',         status:'incluido',     detalhe:'Recomendado para o perfil — mais movimentações'},
-      {nome:'DRE Gerencial Mensal',           status:'incluido',     detalhe:'Mensal — nível de detalhe intermediário'},
-      {nome:'Controle de Inadimplência',      status:'incluido',     detalhe:'Monitoramento e relatório de recebíveis'},
-      {nome:'Segregação de Receitas',         status:'incluido',     detalhe:'Por categoria e centro de resultado'},
-      {nome:'Relatório de Performance',       status:'incluido',     detalhe:'Mensal com análise de variações'},
-      {nome:'Reunião de Resultados',          status:'incluido',     detalhe:'Plano Estratégico — análise aprofundada'},
-      {nome:'Projeção Financeira 60 dias',    status:'nao-incluso',  detalhe:'Disponível no Plano Estratégico'},
-    ]
-  },
-  'Lucro Real': {
-    classe: 'real',
-    label: 'Lucro Real',
-    cor_hdr: '#c2410c',
-    bg_hdr: '#ffedd5',
-    subtitulo: 'Alta complexidade financeira — volume alto, controles analíticos e relatórios detalhados',
-    multiplicador: '1,5×',
-    servicos: [
-      {nome:'Contas a Pagar / Receber',      status:'incluido',     detalhe:'Diário — volume alto, alertas automáticos'},
-      {nome:'Conciliação Bancária',           status:'incluido',     detalhe:'Semanal — múltiplas contas, alto volume'},
-      {nome:'Fluxo de Caixa Diário',          status:'incluido',     detalhe:'Essencial para o perfil — atualizado diariamente'},
-      {nome:'DRE Gerencial Mensal Detalhada', status:'incluido',     detalhe:'Mensal com análise de desvios e comparativos'},
-      {nome:'Controle Analítico de Custos',   status:'incluido',     detalhe:'Por centro de custo e categoria — nível analítico'},
-      {nome:'Segregação de Receitas',         status:'incluido',     detalhe:'Analítica — por produto, serviço ou unidade'},
-      {nome:'Projeção Financeira 60 dias',    status:'incluido',     detalhe:'Atualizada semanalmente com cenários'},
-      {nome:'Reunião Mensal de Resultados',   status:'incluido',     detalhe:'Indispensável — análise completa do período'},
-      {nome:'Relatório de Indicadores (KPIs)',status:'incluido',     detalhe:'Dashboard financeiro mensal completo'},
-    ]
-  }
-};
+    function revisar() {
+      document.getElementById('result-panel').classList.remove('show');
+      document.getElementById('lead-card').style.display = 'block';
+      document.getElementById('question-card').style.display = 'block';
+      passoAtual = 0;
+      renderPergunta();
+    }
 
-function atualizarRegime() {
-  const regime = getVal('regime');
-  ['simples','presumido','real'].forEach(c => {
-    document.getElementById('alert-' + c).classList.remove('show');
-  });
-  if (!regime) return;
-  const cfg = REGIME_CONFIG[regime];
-  if (!cfg) return;
-  document.getElementById('alert-' + cfg.classe).classList.add('show');
-}
+    function reiniciar() {
+      Object.keys(escolhas).forEach((k) => delete escolhas[k]);
+      passoAtual = 0;
+      document.getElementById('result-panel').classList.remove('show');
+      document.getElementById('lead-card').style.display = 'block';
+      document.getElementById('question-card').style.display = 'block';
+      renderPergunta();
+    }
 
-function renderEntregasRegime() {
-  const regime = S.regime;
-  const cfg = REGIME_CONFIG[regime];
-  const box = document.getElementById('entregas-regime');
-  if (!cfg || !box) return;
-  box.classList.add('show');
-  document.getElementById('er-titulo').textContent =
-    'Serviços incluídos — ' + cfg.label + ' (' + cfg.multiplicador + ')';
-  document.getElementById('er-subtitulo').textContent = cfg.subtitulo;
-  document.getElementById('er-hdr').style.background = cfg.bg_hdr;
-  document.getElementById('er-titulo').style.color = cfg.cor_hdr;
-  document.getElementById('er-subtitulo').style.color = cfg.cor_hdr;
-  document.getElementById('er-grid').innerHTML = cfg.servicos.map(s => {
-    const badgeClass = s.status==='incluido'?'inc':'nao';
-    const badgeText  = s.status==='incluido'?'PADRÃO':'OPCIONAL';
-    return `<div class="er-item ${s.status === 'nao-incluso' ? 'nao-incluso' : 'incluido'}">
-      <span class="er-badge ${badgeClass}">${badgeText}</span>
-      <h4>${s.nome}</h4>
-      <p>${s.detalhe}</p>
-    </div>`;
-  }).join('');
-  atualizarTabelaRegime(cfg);
-}
-
-function atualizarTabelaRegime(cfg) {
-  const regime = S.regime;
-  const badgeObr = document.getElementById('badge-obr');
-  const badgeDre = document.getElementById('badge-dre');
-  if (badgeObr) badgeObr.outerHTML = '';
-  if (badgeDre) badgeDre.outerHTML = '';
-
-  if (regime === 'Lucro Real' || regime === 'Lucro Presumido') {
-    document.getElementById('obr-p1').className = 'nx';
-    document.getElementById('obr-p1').innerHTML = '—';
-    document.getElementById('obr-p2').className = 'nx c2';
-    document.getElementById('obr-p2').innerHTML = '—';
-    document.getElementById('obr-p3').className = 'nx';
-    document.getElementById('obr-p3').innerHTML = '<span title="Fora do escopo BPO">N/A</span>';
-    document.getElementById('dre-p1').className = 'ck';
-    document.getElementById('dre-p1').innerHTML = regime === 'Lucro Real' ? '✓<span class="lv">Mensal detalhada</span>' : '✓<span class="lv">Trimestral</span>';
-    document.getElementById('dre-p2').className = 'ck c2';
-    document.getElementById('dre-p2').innerHTML = '✓<span class="lv">Mensal + análise</span>';
-    document.getElementById('dre-p3').className = 'ck';
-    document.getElementById('dre-p3').innerHTML = '✓<span class="lv">Mensal + reunião</span>';
-  } else {
-    document.getElementById('obr-p1').className = 'nx';
-    document.getElementById('obr-p1').innerHTML = '—';
-    document.getElementById('obr-p2').className = 'nx c2';
-    document.getElementById('obr-p2').innerHTML = '—';
-    document.getElementById('obr-p3').className = 'ck';
-    document.getElementById('obr-p3').innerHTML = '✓';
-    document.getElementById('dre-p1').className = 'ck';
-    document.getElementById('dre-p1').innerHTML = '✓<span class="lv">Trimestral</span>';
-    document.getElementById('dre-p2').className = 'ck c2';
-    document.getElementById('dre-p2').innerHTML = '✓<span class="lv">Mensal com análise</span>';
-    document.getElementById('dre-p3').className = 'ck';
-    document.getElementById('dre-p3').innerHTML = '✓<span class="lv">Mensal + reunião</span>';
-  }
-}
-
-// ─── Init
-document.addEventListener('DOMContentLoaded', () => {
-  const now = new Date();
-  const dl = new Date(now); dl.setDate(dl.getDate()+5);
-  document.getElementById('p-deadline').textContent = dl.toLocaleDateString('pt-BR',{day:'2-digit',month:'long'});
-});
-</script>
+    renderPergunta();
+  </script>
 </body>
 </html>

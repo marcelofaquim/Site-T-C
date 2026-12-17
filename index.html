@@ -490,7 +490,10 @@
   </div>
 
   <!-- SCRIPT DE PARTÍCULAS + ENVIO DO FORMULÁRIO + AVALIAÇÃO -->
+  <!-- SCRIPT DE PARTÍCULAS + ENVIO DO FORMULÁRIO + AVALIAÇÃO -->
   <script>
+    const WEB3FORMS_KEY = '1875b739-fa1e-487e-a0df-0450b0b61ab7';
+
     const canvas = document.getElementById('particle-canvas');
     const ctx = canvas.getContext('2d');
     let width, height;
@@ -578,30 +581,35 @@
       status.className = 'text-center text-xs mt-3 text-amber-300 font-semibold';
       status.textContent = 'Processando envio...';
 
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
       const dados = {
-        Nome_Cargo: document.getElementById('nome').value,
-        WhatsApp: document.getElementById('whatsapp').value,
+        access_key: WEB3FORMS_KEY,
+        subject: 'Novo Lead - T&C BPO & Gestão Financeira',
+        from_name: 'Site T&C BPO',
+        Nome_Cargo: document.getElementById('nome').value.trim(),
+        WhatsApp: document.getElementById('whatsapp').value.trim(),
         Servico_Interesse: document.getElementById('servico').value,
-        Descricao: descricaoInput.value.trim().slice(0, 400) || 'Não informada',
-        _subject: 'Novo Lead - T&C BPO & Gestão Financeira',
-        _template: 'table',
-        _captcha: 'false'
+        Descricao: descricaoInput.value.trim().slice(0, 400) || 'Não informada'
       };
 
       try {
-        const response = await fetch('https://formsubmit.co/ajax/contato@tcbpoegestao.com', {
+        const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
             'Accept': 'application/json'
           },
-          body: JSON.stringify(dados)
+          body: JSON.stringify(dados),
+          signal: controller.signal
         });
 
+        clearTimeout(timeoutId);
         const result = await response.json();
-        console.log('Resposta FormSubmit:', response.status, result);
+        console.log('Resposta Web3Forms:', response.status, result);
 
-        if (response.ok && (result.success === true || result.success === 'true')) {
+        if (response.ok && result.success) {
           status.textContent = 'Solicitação enviada com sucesso! Em breve nossa equipe entrará em contato.';
           status.className = 'text-center text-xs mt-3 text-emerald-400 font-semibold';
           this.reset();
@@ -610,8 +618,12 @@
           throw new Error(result.message || `HTTP ${response.status}`);
         }
       } catch (error) {
+        clearTimeout(timeoutId);
         console.error('Erro detalhado no envio:', error);
-        status.textContent = `Não foi possível enviar agora (${error.message}). Por favor, tente novamente ou chame no WhatsApp.`;
+        const msgErro = error.name === 'AbortError'
+          ? 'Tempo limite excedido ao conectar com o servidor.'
+          : error.message;
+        status.textContent = `Não foi possível enviar (${msgErro}). Por favor, tente novamente.`;
         status.className = 'text-center text-xs mt-3 text-red-400 font-semibold';
       } finally {
         btn.disabled = false;
@@ -635,25 +647,55 @@
       if (e.key === 'Escape') fecharAvaliacaoModal();
     });
 
-    window.addEventListener('message', async (event) => {
-      if (!event.data || event.data.tipo !== 'AVALIACAO_BPO_ENVIADA') return;
+   window.addEventListener('message', async (event) => {
+  if (!event.data || event.data.tipo !== 'AVALIACAO_BPO_ENVIADA') return;
 
-      const payload = event.data.dados;
-      try {
-        const resp = await fetch('https://formsubmit.co/ajax/contato@tcbpoegestao.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-        const resJson = await resp.json();
-        console.log('Avaliação enviada para contato@tcbpoegestao.com:', resp.status, resJson);
-      } catch (err) {
-        console.error('Erro ao enviar avaliação por e-mail:', err);
-      }
+  const { _html, _subject, _template, _captcha, ...campos } = event.data.dados;
+  const payload = {
+    access_key: WEB3FORMS_KEY,
+    subject: _subject || 'Nova Avaliação BPO - T&C',
+    from_name: 'Avaliação T&C BPO',
+    ...campos
+  };
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+  try {
+    const resp = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
     });
+
+    clearTimeout(timeoutId);
+    const resJson = await resp.json();
+    console.log('Avaliação enviada via Web3Forms:', resp.status, resJson);
+
+    if (event.source && typeof event.source.postMessage === 'function') {
+      event.source.postMessage({
+        tipo: 'AVALIACAO_BPO_STATUS',
+        ok: resp.ok && Boolean(resJson.success),
+        mensagem: resJson.message || `HTTP ${resp.status}`
+      }, '*');
+    }
+  } catch (err) {
+    clearTimeout(timeoutId);
+    console.error('Erro ao enviar avaliação via Web3Forms:', err);
+
+    if (event.source && typeof event.source.postMessage === 'function') {
+      event.source.postMessage({
+        tipo: 'AVALIACAO_BPO_STATUS',
+        ok: false,
+        mensagem: err.name === 'AbortError' ? 'Tempo limite excedido (15s).' : err.message
+      }, '*');
+    }
+  }
+});
   </script>
 </body>
 </html>
